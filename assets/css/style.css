@@ -2835,3 +2835,7 @@ a.amber{color:var(--text);text-decoration:underline;text-underline-offset:3px}
   .ht-meta,.ht-name{font-size:.8125rem}
   .wl-act b,.wl-buy-t small{font-size:.8125rem}
 }
+
+/* Nav v2 (redesign 1): wider three-column Product menu so it stays short */
+.nav-links[data-nav="v2"] > .nav-group:first-child .mega-in{width:min(760px,calc(100vw - 200px))}
+.nav-links[data-nav="v2"] > .nav-group:first-child .mm-sec{grid-template-columns:repeat(3,minmax(0,1fr))}

@@ -25,8 +25,11 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"></noscript>
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/home.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -215,391 +218,97 @@
 <header class="nav" id="top">
   <div class="wrap nav-in">
     <a href="index.html" class="brand" aria-label="MarketScope home"><img src="favicon.svg" alt="" width="30" height="30"><span>Market<b>Scope</b></span></a>
-    <nav class="nav-links" aria-label="Primary"><div class="nav-group"><button class="nav-trigger" aria-expanded="false">Product<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mega"><div class="mega-in"><a href="./" class="mm-item"><b>Platform overview</b><span>All seven modules, one decision desk</span></a><a href="demo.html" class="mm-item"><b>Real report</b><span>Magnetic phone mount, US · live Google data</span></a><a href="app.html" class="mm-item"><b>App preview</b><span>Dashboard, terminal and watchlist</span></a><a href="integrations.html" class="mm-item"><b>Integrations</b><span>Data sources and exports</span></a><a href="changelog.html" class="mm-item"><b>Changelog</b><span>What's new in MarketScope</span></a></div></div></div><div class="nav-group"><button class="nav-trigger" aria-expanded="false">Terminal<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mega"><div class="mega-in"><a href="terminal.html" class="mm-item"><b>Market Terminal</b><span>Multi-panel desk, charts and tape</span></a><a href="screener.html" class="mm-item"><b>Screener</b><span>Filter and sort example names</span></a><a href="heatmap.html" class="mm-item"><b>Heatmap</b><span>Categories × countries</span></a><a href="indices.html" class="mm-item"><b>Category indices</b><span>Kitchen, Pet, Beauty and more</span></a><a href="watchlist.html" class="mm-item"><b>Watchlist</b><span>Stars and example alert rules</span></a><a href="portfolio.html" class="mm-item"><b>Portfolio</b><span>Allocation, risk, diversification</span></a><a href="backtest.html" class="mm-item"><b>Backtest</b><span>What if you entered 6 months ago</span></a><a href="calendar.html" class="mm-item"><b>Events calendar</b><span>Holidays, seasons, niche ‘earnings’</span></a><a href="stores.html" class="mm-item"><b>Store Intelligence</b><span>Competitor store profiles · early access</span></a></div></div></div><div class="nav-group"><button class="nav-trigger" aria-expanded="false">Solutions<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mega"><div class="mega-in"><a href="solutions.html#dropshippers" class="mm-item"><b>Dropshippers</b><span>Validate before you test ads</span></a><a href="solutions.html#amazon" class="mm-item"><b>Amazon sellers</b><span>Size a niche before you source</span></a><a href="solutions.html#dtc" class="mm-item"><b>DTC brands</b><span>Pick your next market with data</span></a><a href="solutions.html#agencies" class="mm-item"><b>Agencies</b><span>Research for every client, fast</span></a><a href="compare.html" class="mm-item"><b>MarketScope vs typical tools</b><span>How our approach is different</span></a></div></div></div><div class="nav-group"><button class="nav-trigger" aria-expanded="false">Resources<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mega"><div class="mega-in"><a href="blog.html" class="mm-item"><b>Blog & guides</b><span>Market research playbooks</span></a><a href="how-to-find-winning-products.html" class="mm-item"><b>How to find winning products</b><span>Validate demand before you spend on ads</span></a><a href="docs.html" class="mm-item"><b>API & docs</b><span>Developer preview</span></a><a href="methodology.html" class="mm-item"><b>Data & methodology</b><span>How scores are calculated</span></a><a href="status.html" class="mm-item"><b>System status</b><span>Service health</span></a></div></div></div><div class="nav-group"><button class="nav-trigger" aria-expanded="false">Company<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mega"><div class="mega-in"><a href="about.html" class="mm-item"><b>About</b><span>Why we're building MarketScope</span></a><a href="security.html" class="mm-item"><b>Trust Center</b><span>Security, privacy and data handling</span></a><a href="careers.html" class="mm-item"><b>Careers</b><span>Join the team</span></a><a href="contact.html" class="mm-item"><b>Contact</b><span>Talk to us</span></a></div></div></div><a href="josy.html" class="nav-plain nav-josy">Josy <span class="nav-new">AI</span></a><a href="pricing.html" class="nav-plain">Pricing</a></nav>
+    <nav class="nav-links" aria-label="Primary" data-nav="v2"><div class="nav-group"><button class="nav-trigger" aria-expanded="false">Product<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mega"><div class="mega-in" data-nav-sections="1"><div class="mm-sec" role="group" aria-labelledby="nav-sec-product-research"><p class="mm-label" id="nav-sec-product-research">Research</p><a href="./" class="mm-item"><b>Platform overview</b><span>How a product idea becomes a verdict</span></a><a href="demo.html" class="mm-item"><b>Real report</b><span>Magnetic phone mount, US · live Google data</span></a><a href="app.html" class="mm-item"><b>App preview</b><span>Dashboard, terminal and watchlist</span></a></div><div class="mm-sec" role="group" aria-labelledby="nav-sec-product-tools"><p class="mm-label" id="nav-sec-product-tools">Tools</p><a href="terminal.html" class="mm-item"><b>Market Terminal</b><span>Charts, screener, heatmap and more</span></a><a href="my-terminal.html" class="mm-item"><b>Live Terminal</b><span>History, movers and alerts from your reports</span></a><a href="competitors.html" class="mm-item"><b>Competitor Intelligence</b><span>Stores, logged prices and alerts</span></a><a href="suppliers.html" class="mm-item"><b>Supplier Intelligence</b><span>Compare cost, margin, shipping and MOQ</span></a><a href="product-portfolio.html" class="mm-item"><b>Product Portfolio</b><span>Unit economics linked to live research</span></a><a href="backtesting.html" class="mm-item"><b>Backtesting</b><span>Test rules on real history</span></a><a href="exchange.html" class="mm-item"><b>Exchange · Simulation</b><span>Virtual credits only, no real money</span></a></div><div class="mm-sec" role="group" aria-labelledby="nav-sec-product-platform"><p class="mm-label" id="nav-sec-product-platform">Platform</p><a href="integrations.html" class="mm-item"><b>Integrations</b><span>Data sources and exports</span></a><a href="changelog.html" class="mm-item"><b>Changelog</b><span>What's new in MarketScope</span></a><a href="roadmap.html" class="mm-item"><b>Vision &amp; roadmap</b><span>What's live, in progress and planned</span></a></div></div></div></div><div class="nav-group"><button class="nav-trigger" aria-expanded="false">Solutions<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mega"><div class="mega-in" data-nav-sections="1"><div class="mm-sec" role="group" aria-labelledby="nav-sec-solutions-by-use-case"><p class="mm-label" id="nav-sec-solutions-by-use-case">By use case</p><a href="solutions.html#dropshippers" class="mm-item"><b>Dropshippers</b><span>Validate before you test ads</span></a><a href="solutions.html#amazon" class="mm-item"><b>Amazon sellers</b><span>Size a niche before you source</span></a><a href="solutions.html#dtc" class="mm-item"><b>DTC brands</b><span>Pick your next market with data</span></a><a href="solutions.html#agencies" class="mm-item"><b>Agencies</b><span>Research for every client, fast</span></a></div><div class="mm-sec" role="group" aria-labelledby="nav-sec-solutions-compare"><p class="mm-label" id="nav-sec-solutions-compare">Compare</p><a href="compare.html" class="mm-item"><b>MarketScope vs typical tools</b><span>How our approach is different</span></a></div></div></div></div><div class="nav-group"><button class="nav-trigger" aria-expanded="false">Resources<svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mega"><div class="mega-in" data-nav-sections="1"><div class="mm-sec" role="group" aria-labelledby="nav-sec-resources-guides"><p class="mm-label" id="nav-sec-resources-guides">Guides</p><a href="guides.html" class="mm-item"><b>All guides</b><span>Product research playbooks</span></a><a href="blog.html" class="mm-item"><b>Blog</b><span>Market research articles</span></a><a href="how-to-find-winning-products.html" class="mm-item"><b>How to find winning products</b><span>Validate demand before you spend on ads</span></a></div><div class="mm-sec" role="group" aria-labelledby="nav-sec-resources-reference"><p class="mm-label" id="nav-sec-resources-reference">Reference</p><a href="methodology.html" class="mm-item"><b>Data &amp; methodology</b><span>How scores are calculated</span></a><a href="docs.html" class="mm-item"><b>API &amp; docs</b><span>Developer preview</span></a><a href="status.html" class="mm-item"><b>System status</b><span>Service health</span></a></div><div class="mm-sec" role="group" aria-labelledby="nav-sec-resources-company"><p class="mm-label" id="nav-sec-resources-company">Company</p><a href="about.html" class="mm-item"><b>About</b><span>Why we're building MarketScope</span></a><a href="security.html" class="mm-item"><b>Trust Center</b><span>Security, privacy and data handling</span></a><a href="careers.html" class="mm-item"><b>Careers</b><span>Join the team</span></a><a href="contact.html" class="mm-item"><b>Contact</b><span>Talk to us</span></a></div></div></div></div><a href="pricing.html" class="nav-plain">Pricing</a><div class="nav-group"><button class="nav-trigger nav-josy" aria-expanded="false">Josy <span class="nav-new">AI</span><svg width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button><div class="mega"><div class="mega-in" data-nav-sections="1"><div class="mm-sec" role="group" aria-labelledby="nav-sec-josy-assistant"><p class="mm-label" id="nav-sec-josy-assistant">Assistant</p><a href="josy.html" class="mm-item"><b>Josy overview</b><span>AI marketing assistant</span></a><a href="josy-chat.html" class="mm-item"><b>Josy chat</b><span>Ask about a product or campaign</span></a><a href="josy-plans.html" class="mm-item"><b>My plans</b><span>Saved content plans</span></a></div><div class="mm-sec" role="group" aria-labelledby="nav-sec-josy-campaigns"><p class="mm-label" id="nav-sec-josy-campaigns">Campaigns</p><a href="josy-campaigns.html" class="mm-item"><b>Campaign manager</b><span>Organic posts and paid drafts</span></a></div></div></div></div></nav>
     <div class="nav-right"><a href="login.html" class="nav-login">Log in</a><a href="signup.html" class="btn btn-sm btn-amber nav-cta">Start free</a></div>
     <button class="burger" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </div>
-  <div class="mobile-menu" id="mobile-menu" hidden><div class="mob-group"><div class="mob-label mono">PRODUCT</div><a href="./">Platform overview</a><a href="demo.html">Real report</a><a href="app.html">App preview</a><a href="integrations.html">Integrations</a><a href="changelog.html">Changelog</a></div><div class="mob-group"><div class="mob-label mono">TERMINAL</div><a href="terminal.html">Market Terminal</a><a href="screener.html">Screener</a><a href="heatmap.html">Heatmap</a><a href="indices.html">Category indices</a><a href="watchlist.html">Watchlist</a><a href="portfolio.html">Portfolio</a><a href="backtest.html">Backtest</a><a href="calendar.html">Events calendar</a><a href="stores.html">Store Intelligence</a></div><div class="mob-group"><div class="mob-label mono">SOLUTIONS</div><a href="solutions.html#dropshippers">Dropshippers</a><a href="solutions.html#amazon">Amazon sellers</a><a href="solutions.html#dtc">DTC brands</a><a href="solutions.html#agencies">Agencies</a><a href="compare.html">MarketScope vs typical tools</a></div><div class="mob-group"><div class="mob-label mono">RESOURCES</div><a href="blog.html">Blog & guides</a><a href="how-to-find-winning-products.html">How to find winning products</a><a href="docs.html">API & docs</a><a href="methodology.html">Data & methodology</a><a href="status.html">System status</a></div><div class="mob-group"><div class="mob-label mono">COMPANY</div><a href="about.html">About</a><a href="security.html">Trust Center</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div><div class="mob-group"><a href="josy.html">Josy · AI marketing assistant</a><a href="josy-chat.html">Josy chat</a><a href="josy-plans.html">My plans</a><a href="josy-campaigns.html">Campaign manager</a><a href="pricing.html">Pricing</a><a href="login.html">Log in</a></div><a href="signup.html" class="btn btn-amber">Start free — 5 credits</a></div>
+  <div class="mobile-menu" id="mobile-menu" hidden data-nav="v2" data-nav-sections="1"><div class="mob-group" role="group" aria-labelledby="nav-sec-mob-product"><p class="mob-label mono" id="nav-sec-mob-product">Product</p><div class="mob-sec" role="group" aria-labelledby="nav-sec-mob-product-research"><p class="mob-sub mono" id="nav-sec-mob-product-research">Research</p><a href="./">Platform overview</a><a href="demo.html">Real report</a><a href="app.html">App preview</a></div><div class="mob-sec" role="group" aria-labelledby="nav-sec-mob-product-tools"><p class="mob-sub mono" id="nav-sec-mob-product-tools">Tools</p><a href="terminal.html">Market Terminal</a><a href="my-terminal.html">Live Terminal</a><a href="competitors.html">Competitor Intelligence</a><a href="suppliers.html">Supplier Intelligence</a><a href="product-portfolio.html">Product Portfolio</a><a href="backtesting.html">Backtesting</a><a href="exchange.html">Exchange · Simulation</a></div><div class="mob-sec" role="group" aria-labelledby="nav-sec-mob-product-platform"><p class="mob-sub mono" id="nav-sec-mob-product-platform">Platform</p><a href="integrations.html">Integrations</a><a href="changelog.html">Changelog</a><a href="roadmap.html">Vision &amp; roadmap</a></div></div><div class="mob-group" role="group" aria-labelledby="nav-sec-mob-solutions"><p class="mob-label mono" id="nav-sec-mob-solutions">Solutions</p><div class="mob-sec" role="group" aria-labelledby="nav-sec-mob-solutions-by-use-case"><p class="mob-sub mono" id="nav-sec-mob-solutions-by-use-case">By use case</p><a href="solutions.html#dropshippers">Dropshippers</a><a href="solutions.html#amazon">Amazon sellers</a><a href="solutions.html#dtc">DTC brands</a><a href="solutions.html#agencies">Agencies</a></div><div class="mob-sec" role="group" aria-labelledby="nav-sec-mob-solutions-compare"><p class="mob-sub mono" id="nav-sec-mob-solutions-compare">Compare</p><a href="compare.html">MarketScope vs typical tools</a></div></div><div class="mob-group" role="group" aria-labelledby="nav-sec-mob-resources"><p class="mob-label mono" id="nav-sec-mob-resources">Resources</p><div class="mob-sec" role="group" aria-labelledby="nav-sec-mob-resources-guides"><p class="mob-sub mono" id="nav-sec-mob-resources-guides">Guides</p><a href="guides.html">All guides</a><a href="blog.html">Blog</a><a href="how-to-find-winning-products.html">How to find winning products</a></div><div class="mob-sec" role="group" aria-labelledby="nav-sec-mob-resources-reference"><p class="mob-sub mono" id="nav-sec-mob-resources-reference">Reference</p><a href="methodology.html">Data &amp; methodology</a><a href="docs.html">API &amp; docs</a><a href="status.html">System status</a></div><div class="mob-sec" role="group" aria-labelledby="nav-sec-mob-resources-company"><p class="mob-sub mono" id="nav-sec-mob-resources-company">Company</p><a href="about.html">About</a><a href="security.html">Trust Center</a><a href="careers.html">Careers</a><a href="contact.html">Contact</a></div></div><div class="mob-group" role="group" aria-labelledby="nav-sec-mob-josy"><p class="mob-label mono" id="nav-sec-mob-josy">Josy</p><div class="mob-sec" role="group" aria-labelledby="nav-sec-mob-josy-assistant"><p class="mob-sub mono" id="nav-sec-mob-josy-assistant">Assistant</p><a href="josy.html">Josy overview</a><a href="josy-chat.html">Josy chat</a><a href="josy-plans.html">My plans</a></div><div class="mob-sec" role="group" aria-labelledby="nav-sec-mob-josy-campaigns"><p class="mob-sub mono" id="nav-sec-mob-josy-campaigns">Campaigns</p><a href="josy-campaigns.html">Campaign manager</a></div></div><div class="mob-group" role="group" aria-labelledby="nav-sec-mob-account" data-account-mob><p class="mob-label mono" id="nav-sec-mob-account">Account</p><a href="pricing.html">Pricing</a><a href="login.html">Log in</a></div><a href="signup.html" class="btn btn-amber">Start free — 5 credits</a></div>
 </header>
 <main id="main">
-<section class="page-hero">
+<!-- HERO: outcome headline + paste-a-link + real report preview -->
+<section class="page-hero hx-hero">
   <div class="wrap">
-    <div class="page-hero-in">
-      <div class="page-hero-copy">
-    <div class="kicker mono">THE PLATFORM</div>
-    <h1>One decision desk for every market you're considering.</h1>
-    <p class="sub">Seven modules that take you from "should I sell this?" to a data-backed answer, then keep watching the market for you.</p>
-    <p><a class="btn btn-amber" href="signup.html">Start free — 5 credits</a> <a class="btn btn-ghost" href="demo.html">View a real report</a></p>
+    <div class="hx-hero-in">
+      <div class="hx-copy">
+        <div class="kicker mono">PRODUCT RESEARCH, BEFORE YOU SPEND</div>
+        <h1>Know if a product can win <span class="amber">before</span> you buy stock or ads.</h1>
+        <p class="sub">MarketScope checks demand, competition, saturation and price for one product in one market, then gives you a verdict backed by live Google Shopping &amp; Search data.</p>
+        <form class="hero-form paste-form hx-form" data-import-form novalidate>
+          <label for="hero-url" class="hx-label mono">Paste a product link <span class="chip early">EARLY ACCESS</span></label>
+          <div class="paste-row">
+            <div class="paste-wrap">
+              <input id="hero-url" name="url" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://store.example.com/products/your-product" aria-describedby="hero-url-help">
+              <span class="source-chip" data-source-chip hidden></span>
+            </div>
+            <button type="submit" class="btn btn-amber">Analyze it free</button>
+          </div>
+          <p class="form-msg" role="status" aria-live="polite"></p>
+          <p class="fine muted" id="hero-url-help">We detect the store from the link and open a report in your account. New accounts start with 5 free credits.</p>
+        </form>
+        <p class="hx-alt"><a class="btn btn-ghost btn-sm" href="signup.html">Start free — 5 credits</a> <a class="hero-link mono" href="demo.html">Or open the real sample report →</a></p>
       </div>
-    <aside class="source-stack" data-source-stack>
-      <p class="source-stack-label mono" id="source-stack-label">Six sources. One verdict.</p>
-      <div class="source-stack-scene" aria-hidden="false">
-        <div class="source-stack-tilt">
-          <ul class="source-stack-deck" aria-labelledby="source-stack-label">
-        <li class="source-card-slot" style="--i:0">
-          <article class="source-card src-search is-live" tabindex="0" aria-label="Search, live. Shopping prices and search demand.">
-            <div class="source-card-face">
-              <div class="source-card-top">
-                <span class="source-card-brand">
-                  <svg class="source-card-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Search</title><path fill="currentColor" d="M10.5 3.5a7 7 0 1 0 4.43 12.42l3.32 3.33a1 1 0 0 0 1.42-1.42l-3.33-3.32A7 7 0 0 0 10.5 3.5zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>
-                  <span class="source-card-name">Search</span>
-                </span>
-                <span class="source-card-pill is-live mono"><span class="dot live" aria-hidden="true"></span>Live</span>
-              </div>
-              <p class="source-card-desc">Shopping prices + search demand</p>
-            </div>
-          </article>
-        </li>
-        <li class="source-card-slot" style="--i:1">
-          <article class="source-card src-marketplace is-soon" tabindex="0" aria-label="Marketplace, soon via DataForSEO. Listings, reviews and price.">
-            <div class="source-card-face">
-              <div class="source-card-top">
-                <span class="source-card-brand">
-                  <svg class="source-card-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Marketplace</title><path fill="currentColor" d="M8 7V6.2A4 4 0 0 1 12 2.2 4 4 0 0 1 16 6.2V7h3.15c.62 0 1.1.54 1.04 1.15l-1.1 11.1A2.2 2.2 0 0 1 16.91 21.2H7.09a2.2 2.2 0 0 1-2.18-1.95l-1.1-11.1A1.05 1.05 0 0 1 4.85 7H8zm2 0h4V6.2a2 2 0 1 0-4 0V7z"/></svg>
-                  <span class="source-card-name">Marketplace</span>
-                </span>
-                <span class="source-card-pill is-soon mono">Soon · DataForSEO</span>
-              </div>
-              <p class="source-card-desc">Listings, reviews and price</p>
-            </div>
-          </article>
-        </li>
-        <li class="source-card-slot" style="--i:2">
-          <article class="source-card src-social is-live" tabindex="0" aria-label="Social, live. Public Meta ads and longevity.">
-            <div class="source-card-face">
-              <div class="source-card-top">
-                <span class="source-card-brand">
-                  <svg class="source-card-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Social</title><path fill="currentColor" d="M8.75 3.5a3.75 3.75 0 1 1 0 7.5 3.75 3.75 0 0 1 0-7.5zM1.5 19.25C1.5 15.8 4.55 13 8.75 13s7.25 2.8 7.25 6.25c0 .97-.78 1.75-1.75 1.75H3.25c-.97 0-1.75-.78-1.75-1.75zM16.5 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-1.64 7.7c2.55.5 4.64 2.55 4.64 5.55 0 .97-.78 1.75-1.75 1.75h-2.4c.7-.85 1.15-1.95 1.15-3.2 0-1.6-.6-3.05-1.64-4.1z"/></svg>
-                  <span class="source-card-name">Social</span>
-                </span>
-                <span class="source-card-pill is-live mono"><span class="dot live" aria-hidden="true"></span>Live</span>
-              </div>
-              <p class="source-card-desc">Public Meta ads &amp; longevity</p>
-            </div>
-          </article>
-        </li>
-        <li class="source-card-slot" style="--i:3">
-          <article class="source-card src-video is-live" tabindex="0" aria-label="Short video, live. TikTok views and trend velocity.">
-            <div class="source-card-face">
-              <div class="source-card-top">
-                <span class="source-card-brand">
-                  <svg class="source-card-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Short video</title><path fill="currentColor" fill-rule="evenodd" d="M5 3.5h14A2.5 2.5 0 0 1 21.5 6v12A2.5 2.5 0 0 1 19 20.5H5A2.5 2.5 0 0 1 2.5 18V6A2.5 2.5 0 0 1 5 3.5zm5.15 4.35a.9.9 0 0 0-1.35.78v6.74a.9.9 0 0 0 1.35.78l5.85-3.37a.9.9 0 0 0 0-1.56l-5.85-3.37z"/></svg>
-                  <span class="source-card-name">Short video</span>
-                </span>
-                <span class="source-card-pill is-live mono"><span class="dot live" aria-hidden="true"></span>Live</span>
-              </div>
-              <p class="source-card-desc">TikTok views &amp; velocity</p>
-            </div>
-          </article>
-        </li>
-        <li class="source-card-slot" style="--i:4">
-          <article class="source-card src-suppliers is-live" tabindex="0" aria-label="Suppliers, live. Supplier cost and margin.">
-            <div class="source-card-face">
-              <div class="source-card-top">
-                <span class="source-card-brand">
-                  <svg class="source-card-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Suppliers</title><path fill="currentColor" d="M12 2.4 21 7.2v9.6L12 21.6 3 16.8V7.2L12 2.4zm0 2.15L6.4 7.5 12 10.45 17.6 7.5 12 4.55zM5 9.05v6.55l6 3.2v-6.55L5 9.05zm14 0-6 3.2v6.55l6-3.2V9.05z"/></svg>
-                  <span class="source-card-name">Suppliers</span>
-                </span>
-                <span class="source-card-pill is-live mono"><span class="dot live" aria-hidden="true"></span>Live</span>
-              </div>
-              <p class="source-card-desc">Supplier cost &amp; margin</p>
-            </div>
-          </article>
-        </li>
-        <li class="source-card-slot" style="--i:5">
-          <article class="source-card src-storefronts is-live" tabindex="0" aria-label="Storefronts, live. Competitor Shopify stores.">
-            <div class="source-card-face">
-              <div class="source-card-top">
-                <span class="source-card-brand">
-                  <svg class="source-card-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Storefronts</title><path fill="currentColor" d="M3 10.15 4.3 4h15.4L21 10.15c0 1.35-1.05 2.4-2.3 2.4-1.25 0-2.3-1.05-2.3-2.4 0 1.35-1 2.4-2.25 2.4s-2.25-1.05-2.25-2.4c0 1.35-1 2.4-2.25 2.4S7.15 11.5 7.15 10.15c0 1.35-1.05 2.4-2.3 2.4S3 11.5 3 10.15zM5.2 13.75h13.6V20a1 1 0 0 1-1 1h-4.15v-5.15h-3.3V21H6.2a1 1 0 0 1-1-1v-6.25z"/></svg>
-                  <span class="source-card-name">Storefronts</span>
-                </span>
-                <span class="source-card-pill is-live mono"><span class="dot live" aria-hidden="true"></span>Live</span>
-              </div>
-              <p class="source-card-desc">Competitor Shopify stores</p>
-            </div>
-          </article>
-        </li>
-          </ul>
+
+      <figure class="hx-report" aria-labelledby="hx-report-title">
+        <div class="hx-report-head mono">
+          <span id="hx-report-title">REAL REPORT · MAGNETIC PHONE MOUNT · US</span>
+          <span class="tag-live">LIVE DATA · NOV 12, 2026</span>
         </div>
+        <div class="hx-verdict">
+          <div>
+            <div class="label mono">VERDICT</div>
+            <span class="verdict v-under mono">UNDERPERFORM</span>
+          </div>
+          <div class="hx-opp"><b>48</b><span class="mono">/100<br>OPPORTUNITY</span></div>
+        </div>
+        <ul class="hx-scores" aria-label="Scores from 0 to 100">
+          <li><div class="ring" style="--v:76;--c:var(--green)"><span>76</span></div><span class="g-label mono">DEMAND</span></li>
+          <li><div class="ring" style="--v:90;--c:var(--red)"><span>90</span></div><span class="g-label mono">COMPETITION</span></li>
+          <li><div class="ring" style="--v:64;--c:#ff8a3d"><span>64</span></div><span class="g-label mono">SATURATION</span></li>
+          <li><div class="ring" style="--v:48;--c:var(--amber)"><span>48</span></div><span class="g-label mono">OPPORTUNITY</span></li>
+        </ul>
+        <dl class="hx-metrics mono">
+          <div><dt>Monthly searches</dt><dd>8,100 · roughly stable</dd></div>
+          <div><dt>Listings</dt><dd>65 from 29 sellers</dd></div>
+          <div><dt>Median price</dt><dd>$19.99</dd></div>
+          <div><dt>Recommended band</dt><dd class="amber">$14.99–$19.99</dd></div>
+        </dl>
+        <figcaption class="hx-report-foot">
+          <span class="muted">Why: high competition (90) versus solid demand (76). Sources: Google Shopping · Google Search.</span>
+          <a class="hero-link mono" href="demo.html">Open the full report →</a>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- PROOF: real walkthrough + honest trust line (no logos, counts or testimonials) -->
+<section class="section hx-proof" id="tutorial" aria-labelledby="hx-proof-title">
+  <div class="wrap">
+    <div class="hx-proof-in">
+      <figure class="tutorial-video hx-video">
+        <video controls preload="none" poster="assets/tutorial-poster.jpg" width="1280" height="720" playsinline>
+          <source src="assets/tutorial.mp4" type="video/mp4">
+          <track kind="captions" src="assets/tutorial.vtt" srclang="en" label="English" default>
+        </video>
+        <figcaption>75 seconds · English captions · a screen recording of the live site. The report shown is the public magnetic phone mount example (United States, 12 November 2026).</figcaption>
+      </figure>
+      <div class="hx-proof-copy">
+        <div class="kicker mono">SEE IT BEFORE YOU SIGN UP</div>
+        <h2 id="hx-proof-title">A real report, not a mock-up.</h2>
+        <p class="sub">Watch the 75-second walkthrough, or open the full sample report. Every number in it comes from one live Google Shopping &amp; Search run.</p>
+        <p><a class="btn btn-amber" href="demo.html">Open the real report</a></p>
+        <ul class="hx-trust mono" aria-label="What you get">
+          <li><span class="g">✓</span> 5 free credits</li>
+          <li><span class="g">✓</span> No credit card required</li>
+          <li><span class="g">✓</span> Verdicts are analysis, not guarantees</li>
+          <li><span class="g">✓</span> <a href="methodology.html">How scores are calculated →</a></li>
+        </ul>
       </div>
-    </aside>
-    </div>
-    <div class="tabs" style="margin-top:28px">
-      <a class="btn btn-sm btn-ghost" href="#dashboard">Dashboard</a><a class="btn btn-sm btn-ghost" href="#reports">Market Reports</a><a class="btn btn-sm btn-ghost" href="#paste">Paste &amp; Analyze</a><a class="btn btn-sm btn-ghost" href="#competitors">Competitor Intelligence</a><a class="btn btn-sm btn-ghost" href="#advisor">AI Advisor</a><a class="btn btn-sm btn-ghost" href="#terminal">Market Terminal</a><a class="btn btn-sm btn-ghost" href="#stores">Store Intelligence</a><a class="btn btn-sm btn-ghost" href="#watch">Market Watch</a><a class="btn btn-sm btn-ghost" href="#wallet">Credit Wallet</a>
     </div>
   </div>
 </section>
 
-<div class="features">
-<section class="feature" id="dashboard"><div class="wrap grid2">
-  <div>
-    <div class="mod-ico mono">DSH</div>
-    <h2>Dashboard</h2>
-    <p class="sub">Your whole research pipeline on one screen: every product and market you've analyzed, its latest scores, verdict and what changed since you last looked.</p>
-    <ul class="checks"><li>All researches with verdict, opportunity score and trend</li><li>Credit balance and plan usage at a glance</li><li>Recent Market Watch alerts</li><li>Filter by market, verdict or date</li></ul>
-  </div>
-  <div class="mock reveal">
-    <div class="mock-head mono"><span>DASHBOARD</span><span class="tag-example">EXAMPLE DATA</span></div>
-    <div class="stat-row">
-      <div class="stat"><div class="k">RESEARCHES</div><div class="v">12</div><div class="d g">+3 this week</div></div>
-      <div class="stat"><div class="k">AVG OPP</div><div class="v a">61</div><div class="d g">▲ 4</div></div>
-      <div class="stat"><div class="k">WATCHING</div><div class="v">5</div><div class="d muted">markets</div></div>
-      <div class="stat"><div class="k">CREDITS</div><div class="v">68</div><div class="d muted">of 100</div></div>
-    </div>
-    <div class="mini-dash mono" style="margin-top:12px">
-      <div><span>Pet fountains · UK</span><span class="pill v-sbuy">STRONG BUY</span></div>
-      <div><span>Wireless earbuds · US</span><span class="pill v-buy">BUY</span></div>
-      <div><span>Yoga mats · DE</span><span class="pill v-hold">HOLD</span></div>
-      <div><span>Phone cases · US</span><span class="pill v-avoid">AVOID</span></div>
-    </div>
-  </div>
-</div></section>
-
-<section class="feature" id="reports"><div class="wrap grid2">
-  <div>
-    <div class="mod-ico mono">RPT</div>
-    <h2>Market Reports</h2>
-    <p class="sub">A structured report for one product in one market: demand, competition, saturation, pricing, and an opportunity score, with every number traceable to its source.</p>
-    <ul class="checks"><li>Four scores from 0–100 plus a five-level verdict</li><li>Start from a product name or paste a product link</li><li>Price-band distribution, gaps and a price-band recommendation on Starter and up</li><li>Search demand and seasonality</li><li>Export to PDF / CSV on paid plans</li></ul>
-    <p style="margin-top:20px"><a class="hero-link mono" href="demo.html">Open the full real report →</a></p>
-  </div>
-  <div class="mock reveal">
-    <div class="mock-head mono"><span>REPORT · MAGNETIC PHONE MOUNT · US</span><span class="pill v-under">UNDERPERFORM</span></div>
-    <div class="bar-row mono"><span>Demand</span><div class="bar gr"><i style="width:76%"></i></div><span>76</span></div>
-    <div class="bar-row mono"><span>Competition</span><div class="bar"><i style="width:90%"></i></div><span>90</span></div>
-    <div class="bar-row mono"><span>Saturation</span><div class="bar"><i style="width:64%"></i></div><span>64</span></div>
-    <div class="bar-row mono"><span>Opportunity</span><div class="bar"><i style="width:48%"></i></div><span>48</span></div>
-    <div class="alert-row mono"><span>Search volume</span><span>8,100/mo · roughly stable</span></div>
-    <div class="alert-row mono"><span>Recommended band</span><span class="a">$14.99–$19.99</span></div>
-    <div class="alert-row mono"><span>Sources</span><span class="tag-live">Real report · Google · Nov 12, 2026</span></div>
-  </div>
-</div></section>
-
-
-<section class="feature" id="paste"><div class="wrap grid2">
-  <div>
-    <div class="mod-ico mono">URL</div>
-    <h2>Paste &amp; Analyze <span class="chip early" style="margin-left:8px;vertical-align:middle">EARLY ACCESS</span></h2>
-    <p class="sub">Paste a product link from Amazon, AliExpress, a Shopify store, TikTok Shop, eBay, Etsy or Walmart. MarketScope detects the source from the URL and starts a report in one click.</p>
-    <ul class="checks"><li>Source auto-detected from the URL pattern (logo and name chip)</li><li>Product name and market are guessed from the link where possible</li><li>Same scores, verdict and AI Advisor as a typed report</li><li>A Chrome extension is planned so you can run this from the product page itself</li></ul>
-    <div class="note" style="margin-top:18px"><b>Early access:</b> detection is client-side from the URL only. We do not fetch or scrape the page yet, so price and category stay empty until live extraction is connected. Once a report runs, scores come from live Google Shopping and Google Search data. Supplier, Shopify-store, Meta Ad Library and TikTok data are live in Supplier Intelligence. Amazon marketplace data (via DataForSEO) is coming soon and is not used in scores.</div>
-    <p style="margin-top:20px"><a class="hero-link mono" href="signup.html">Start free to try Paste &amp; Analyze →</a></p>
-  </div>
-  <div class="mock reveal">
-    <div class="mock-head mono"><span>PASTE &amp; ANALYZE</span><span class="chip early">EARLY ACCESS</span></div>
-    <div class="field" style="margin:12px 0 8px"><input value="https://www.amazon.com/Example-Earbuds/dp/B0EXAMPLE" readonly></div>
-    <div style="margin:8px 0 14px"><span class="source-chip-in" style="--chip:#a8b0bb;position:static"><i></i>Amazon</span></div>
-    <div class="alert-row mono"><span>Product (from URL)</span><span>Example Earbuds</span></div>
-    <div class="alert-row mono"><span>Market (from URL)</span><span>United States</span></div>
-    <div class="alert-row mono"><span>Price / category</span><span class="muted">Not extracted yet</span></div>
-    <div class="alert-row mono"><span>Output</span><span class="tag-example">SAMPLE DATA</span></div>
-  </div>
-</div></section>
-
-<section class="feature" id="competitors"><div class="wrap grid2">
-  <div>
-    <div class="mod-ico mono">CMP</div>
-    <h2>Competitor Intelligence</h2>
-    <p class="sub">See who already sells your product, at what price, how concentrated the market is, and how prices move over time.</p>
-    <ul class="checks"><li>Top stores and estimated share of listings from live Google Shopping data</li><li>Price positioning from the current Google Shopping snapshot</li><li>Market concentration (top-3 listing share)</li><li>Amazon BSR and review velocity on Starter and up <span class="chip soon">Soon · DataForSEO</span></li><li>Ad presence from the Meta Ad Library (public ads) and TikTok demand signals — live in Supplier Intelligence <span class="chip live">Live</span></li><li>AliExpress, Alibaba, 1688, CJ Dropshipping, Temu and DHgate landed-cost search — live in Supplier Intelligence <span class="chip live">Live</span></li><li>Competitor Shopify stores — store count, price bands, top stores and newest launches — live in Supplier Intelligence <span class="chip live">Live</span></li></ul>
-  </div>
-  <div class="mock reveal">
-    <div class="mock-head mono"><span>COMPETITORS · MAGNETIC PHONE MOUNT · US</span><span class="tag-live">REAL REPORT · GOOGLE</span></div>
-    <table class="mono comp-table"><thead><tr><th>STORE</th><th>SHARE</th></tr></thead><tbody>
-      <tr><td>Home Depot</td><td>12%</td></tr>
-      <tr><td>Target</td><td>11%</td></tr>
-      <tr><td>Best Buy</td><td>11%</td></tr>
-      <tr><td>Walmart</td><td>8%</td></tr>
-      <tr><td>Five Below</td><td>5%</td></tr>
-    </tbody></table>
-    <p class="fine muted" style="margin:10px 4px 0">Listing share of 65 Google Shopping results, Nov 12, 2026. Seller prices were not recorded in this report.</p>
-  </div>
-</div></section>
-
-<section class="feature" id="advisor"><div class="wrap grid2">
-  <div>
-    <div class="mod-ico mono a-bg">AI</div>
-    <h2>AI Advisor</h2>
-    <p class="sub">An analyst that reads the data with you. It explains what the scores mean, flags risks and gaps, and answers follow-up questions, always citing the numbers behind its reasoning.</p>
-    <ul class="checks"><li>Risks, opportunities and gaps in plain language</li><li>Every claim linked to the data that supports it</li><li>Follow-up questions on your report</li><li>Never a promise. Just analysis.</li></ul>
-  </div>
-  <div class="mock reveal">
-    <div class="mock-head mono"><span><span class="dot live"></span>ADVISOR</span><span class="tag-live">REAL REPORT · GOOGLE</span></div>
-    <div class="chat">
-      <div class="msg ai">For “magnetic phone mount” in the United States: 8,100 monthly searches, roughly stable over 12 months. Demand 76, competition 90, saturation 64, opportunity 48 — verdict UNDERPERFORM, because competition is high versus solid demand. 65 Google Shopping listings from 29 sellers, priced $6.68–$69. Recommended band $14.99–$19.99, at or just below the $19.99 median. Leading listing shares: Home Depot 12%, Target 11%, Best Buy 11%, Walmart 8%, Five Below 5%.</div>
-    </div>
-  </div>
-</div></section>
-
-<section class="feature" id="terminal"><div class="wrap grid2">
-  <div>
-    <div class="mod-ico mono">TRM</div>
-    <h2>Market Terminal</h2>
-    <p class="sub">The market-desk view. Charts and trends over time for prices, demand, competition and your opportunity score, so you see where a market is going, not only where it is.</p>
-    <ul class="checks"><li>Line and candlestick charts with 1D / 1W / 1M / 6M / 1Y toggles</li><li>Ticker tape, movers, news-style desk feed</li><li>Category indices, heatmap, screener and side-by-side compare</li><li>Watchlist alerts, portfolio, 6-month backtest, events and niche ‘earnings’</li><li>Store Intelligence: competitor storefront profiles (early access, example data)</li><li>History depth grows with your plan — all current figures are labelled examples</li></ul>
-    <p style="margin-top:20px"><a class="btn btn-amber" href="terminal.html">Open the Market Terminal</a> <a class="btn btn-ghost" href="screener.html">Screener</a></p>
-  </div>
-  <div class="mock reveal">
-    <div class="mock-head mono"><span>Terminal · Opportunity / Demand / Competition · 12 months</span><span class="tag-example">EXAMPLE DATA</span></div>
-    <div class="chart-box" style="padding:8px;border:0;background:none"><svg id="chart-terminal" aria-label="Example trend chart"></svg></div>
-    <div class="legend mono"><span><i style="background:#ffb000"></i>Opportunity</span><span><i style="background:#a8b0bb"></i>Demand</span><span><i style="background:#8f99a6"></i>Competition</span></div>
-  </div>
-</div></section>
-
-
-<section class="feature" id="stores"><div class="wrap grid2">
-  <div>
-    <div class="mod-ico mono">STO</div>
-    <h2>Store Intelligence <span class="chip early" style="margin-left:8px;vertical-align:middle">EARLY ACCESS</span></h2>
-    <p class="sub">Enter a competitor store URL. MarketScope detects the platform from the link and opens a store profile: catalog size, bestseller-style products, price distribution, a new-product and price-change timeline, a modelled traffic band, public-ad-library creatives, and review sentiment.</p>
-    <ul class="checks"><li>Shopify, WooCommerce and similar public storefronts</li><li>Track store — alerts for a new product, a price change, or a new public ad</li><li>Uses only publicly available information; no personal data; no login bypass</li></ul>
-    <div class="note" style="margin-top:18px"><b>Early access:</b> live collection is not connected. Directory profiles and any URL you paste are labelled example or placeholder output.</div>
-    <p style="margin-top:20px"><a class="btn btn-amber" href="stores.html">Open Store Intelligence</a></p>
-  </div>
-  <div class="mock reveal">
-    <div class="mock-head mono"><span>STORE · HEARTH &amp; COPPER</span><span class="chip early">EXAMPLE</span></div>
-    <div class="alert-row mono"><span>Platform</span><span>Shopify</span></div>
-    <div class="alert-row mono"><span>Catalog</span><span>86 SKUs (example)</span></div>
-    <div class="alert-row mono"><span>Traffic band</span><span>50k–100k / mo (modelled)</span></div>
-    <div class="alert-row mono"><span>Sentiment</span><span>76 · example</span></div>
-  </div>
-</div></section>
-
-<section class="feature" id="watch"><div class="wrap grid2">
-  <div>
-    <div class="mod-ico mono">WCH</div>
-    <h2>Market Watch</h2>
-    <p class="sub">Markets move. Put products and markets on watch and get notified when something meaningful changes, from a price war to a new competitor to a demand spike.</p>
-    <ul class="checks"><li>Score and verdict change alerts</li><li>Competitor price movements</li><li>Demand spikes and drops</li><li>Email alerts; Slack planned</li></ul>
-  </div>
-  <div class="mock reveal">
-    <div class="mock-head mono"><span>MARKET WATCH · ALERTS</span><span class="tag-example">EXAMPLE</span></div>
-    <div class="alert-row mono"><span><span class="g">▲</span> Pet fountains · UK</span><span>Opportunity 79 → 85</span></div>
-    <div class="alert-row mono"><span><span class="r">▼</span> Yoga mats · DE</span><span>Verdict BUY → HOLD</span></div>
-    <div class="alert-row mono"><span><span class="a">●</span> Earbuds · US</span><span>New competitor in $30–40</span></div>
-    <div class="alert-row mono"><span><span class="g">▲</span> Smart rings · UK</span><span>Search demand +18% WoW</span></div>
-  </div>
-</div></section>
-
-<section class="feature" id="wallet"><div class="wrap grid2">
-  <div>
-    <div class="mod-ico mono">CRD</div>
-    <h2>Credit Wallet</h2>
-    <p class="sub">Transparent, usage-based billing. Every plan includes monthly credits, and you can top up any time. You always see what an analysis costs before you run it.</p>
-    <ul class="checks"><li>Monthly plan quota plus top-up packs</li><li>Cost shown before every analysis</li><li>Full usage history</li><li>Payments via Stripe checkout</li></ul>
-    <p style="margin-top:20px"><a class="hero-link mono" href="pricing.html#topups">See credit top-up packs →</a></p>
-  </div>
-  <div class="mock reveal">
-    <div class="mock-head mono"><span>CREDIT WALLET</span><span class="tag-example">EXAMPLE</span></div>
-    <div class="stat-row" style="grid-template-columns:1fr 1fr">
-      <div class="stat"><div class="k">BALANCE</div><div class="v a">68</div><div class="d muted">credits</div></div>
-      <div class="stat"><div class="k">RENEWS</div><div class="v" style="font-size:1rem;margin-top:6px">Dec 1</div><div class="d muted">+100 credits</div></div>
-    </div>
-    <div class="bar-row mono" style="grid-template-columns:90px 1fr 50px"><span>Plan usage</span><div class="bar"><i style="width:32%"></i></div><span>32%</span></div>
-    <div class="alert-row mono"><span>Report · Earbuds US</span><span class="r">−3</span></div>
-    <div class="alert-row mono"><span>Top-up · 50 pack</span><span class="g">+50</span></div>
-  </div>
-</div></section>
-</div>
-
-<section class="cta-band"><div class="wrap narrow">
-  <h2>See it on your product.</h2>
-  <p class="sub center">5 free credits. No credit card required.</p>
-  <a class="btn btn-amber" href="signup.html">Start free</a><a class="btn btn-ghost" href="app.html">Open app preview</a>
-</div></section>
-
-
-<section class="section" id="tutorial">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="kicker mono">TUTORIAL</div>
-      <h2>See a real walkthrough in about a minute.</h2>
-      <p class="sub">A screen recording of the live site: the platform overview, a real Google Shopping &amp; Search report, Supplier Intelligence, and the Exchange simulation. English captions are included. No invented results.</p>
-    </div>
-    <figure class="tutorial-video">
-      <video controls preload="metadata" poster="assets/tutorial-poster.jpg" width="1280" height="720" playsinline>
-        <source src="assets/tutorial.mp4" type="video/mp4">
-        <track kind="captions" src="assets/tutorial.vtt" srclang="en" label="English" default>
-      </video>
-      <figcaption>75 seconds. Captions in English. The report shown is the public magnetic phone mount example (United States, 12 November 2026).</figcaption>
-    </figure>
-  </div>
-</section>
-
-<!-- DATA SOURCES -->
-<section class="sources" data-sources aria-labelledby="sources-title">
-  <div class="wrap">
-    <header class="sources-head">
-      <h2 id="sources-title" class="kicker mono">DATA SOURCES</h2>
-      <p class="sources-caption">Data pulled from the platforms that matter</p>
-    </header>
-    <ul class="sources-grid" data-float-cards>
-      <li class="sources-cell">
-        <div class="sources-card is-live src-search" aria-label="Search, live data source">
-          <svg class="sources-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Search</title><path fill="currentColor" d="M10.5 3.5a7 7 0 1 0 4.43 12.42l3.32 3.33a1 1 0 0 0 1.42-1.42l-3.33-3.32A7 7 0 0 0 10.5 3.5zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>
-          <div class="sources-copy">
-            <div class="sources-name">Search</div>
-            <div class="sources-sub">Shopping + Search</div>
-          </div>
-          <span class="chip live"><span class="dot live"></span>Live</span>
-        </div>
-      </li>
-      <li class="sources-cell">
-        <div class="sources-card src-marketplace" aria-label="Marketplace, soon via DataForSEO">
-          <svg class="sources-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Marketplace</title><path fill="currentColor" d="M8 7V6.2A4 4 0 0 1 12 2.2 4 4 0 0 1 16 6.2V7h3.15c.62 0 1.1.54 1.04 1.15l-1.1 11.1A2.2 2.2 0 0 1 16.91 21.2H7.09a2.2 2.2 0 0 1-2.18-1.95l-1.1-11.1A1.05 1.05 0 0 1 4.85 7H8zm2 0h4V6.2a2 2 0 1 0-4 0V7z"/></svg>
-          <div class="sources-copy">
-            <div class="sources-name">Marketplace</div>
-            <div class="sources-sub">Marketplace data</div>
-          </div>
-          <span class="chip soon">Soon · DataForSEO</span>
-        </div>
-      </li>
-      <li class="sources-cell">
-        <div class="sources-card is-live src-social" aria-label="Social, live data source">
-          <svg class="sources-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Social</title><path fill="currentColor" d="M8.75 3.5a3.75 3.75 0 1 1 0 7.5 3.75 3.75 0 0 1 0-7.5zM1.5 19.25C1.5 15.8 4.55 13 8.75 13s7.25 2.8 7.25 6.25c0 .97-.78 1.75-1.75 1.75H3.25c-.97 0-1.75-.78-1.75-1.75zM16.5 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-1.64 7.7c2.55.5 4.64 2.55 4.64 5.55 0 .97-.78 1.75-1.75 1.75h-2.4c.7-.85 1.15-1.95 1.15-3.2 0-1.6-.6-3.05-1.64-4.1z"/></svg>
-          <div class="sources-copy">
-            <div class="sources-name">Social</div>
-            <div class="sources-sub">Ads intelligence</div>
-          </div>
-          <span class="chip live"><span class="dot live"></span>Live</span>
-        </div>
-      </li>
-      <li class="sources-cell">
-        <div class="sources-card is-live src-video" aria-label="Short video, live data source">
-          <svg class="sources-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Short video</title><path fill="currentColor" fill-rule="evenodd" d="M5 3.5h14A2.5 2.5 0 0 1 21.5 6v12A2.5 2.5 0 0 1 19 20.5H5A2.5 2.5 0 0 1 2.5 18V6A2.5 2.5 0 0 1 5 3.5zm5.15 4.35a.9.9 0 0 0-1.35.78v6.74a.9.9 0 0 0 1.35.78l5.85-3.37a.9.9 0 0 0 0-1.56l-5.85-3.37z"/></svg>
-          <div class="sources-copy">
-            <div class="sources-name">Short video</div>
-            <div class="sources-sub">Short-form demand</div>
-          </div>
-          <span class="chip live"><span class="dot live"></span>Live</span>
-        </div>
-      </li>
-      <li class="sources-cell">
-        <div class="sources-card is-live src-suppliers" aria-label="Suppliers, live data source">
-          <svg class="sources-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Suppliers</title><path fill="currentColor" d="M12 2.4 21 7.2v9.6L12 21.6 3 16.8V7.2L12 2.4zm0 2.15L6.4 7.5 12 10.45 17.6 7.5 12 4.55zM5 9.05v6.55l6 3.2v-6.55L5 9.05zm14 0-6 3.2v6.55l6-3.2V9.05z"/></svg>
-          <div class="sources-copy">
-            <div class="sources-name">Suppliers</div>
-            <div class="sources-sub">Supplier catalogue</div>
-          </div>
-          <span class="chip live"><span class="dot live"></span>Live</span>
-        </div>
-      </li>
-      <li class="sources-cell">
-        <div class="sources-card is-live src-storefronts" aria-label="Storefronts, live data source">
-          <svg class="sources-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Storefronts</title><path fill="currentColor" d="M3 10.15 4.3 4h15.4L21 10.15c0 1.35-1.05 2.4-2.3 2.4-1.25 0-2.3-1.05-2.3-2.4 0 1.35-1 2.4-2.25 2.4s-2.25-1.05-2.25-2.4c0 1.35-1 2.4-2.25 2.4S7.15 11.5 7.15 10.15c0 1.35-1.05 2.4-2.3 2.4S3 11.5 3 10.15zM5.2 13.75h13.6V20a1 1 0 0 1-1 1h-4.15v-5.15h-3.3V21H6.2a1 1 0 0 1-1-1v-6.25z"/></svg>
-          <div class="sources-copy">
-            <div class="sources-name">Storefronts</div>
-            <div class="sources-sub">Competitor stores</div>
-          </div>
-          <span class="chip live"><span class="dot live"></span>Live</span>
-        </div>
-      </li>
-    </ul>
-  </div>
-</section>
-
-<!-- PROBLEM / HONESTY -->
+<!-- PROBLEM (moved up) -->
 <section class="section statement">
   <div class="wrap narrow center">
     <div class="kicker mono">THE PROBLEM</div>
@@ -609,6 +318,139 @@
       <span class="q mono">“</span>
       We don't sell a promise that a product will succeed. We sell <span class="amber">better information</span>, <span class="amber">structured analysis</span>, and <span class="amber">smarter decisions</span>.
     </blockquote>
+  </div>
+</section>
+
+<!-- JOBS: what you can do with MarketScope (condensed from nine module blocks) -->
+<div class="features hx-jobs">
+<section class="feature" id="validate"><div class="wrap grid2">
+  <div>
+    <span id="reports" class="hx-anchor"></span><span id="paste" class="hx-anchor"></span><span id="advisor" class="hx-anchor"></span>
+    <div class="mod-ico mono">01</div>
+    <h2>Check demand before you spend</h2>
+    <p class="sub">Type a product and a market, or paste a product link. You get four scores from 0–100, a five-level verdict and an AI Advisor that explains the numbers behind it.</p>
+    <ul class="checks"><li>Market Reports: demand, competition, saturation and opportunity</li><li>Paste &amp; Analyze: start from a product link <span class="chip early">Early access</span></li><li>AI Advisor: risks and opportunities in plain language, citing the data</li><li>Price-band recommendation on Starter and up</li></ul>
+    <p class="hx-links mono"><a href="demo.html">Real report →</a><a href="how-to-read-marketscope-scores.html">How to read the scores →</a></p>
+  </div>
+  <div class="mock reveal">
+    <div class="mock-head mono"><span>REPORT · MAGNETIC PHONE MOUNT · US</span><span class="tag-live">REAL REPORT · GOOGLE</span></div>
+    <div class="bar-row mono"><span>Demand</span><div class="bar gr"><i style="width:76%"></i></div><span>76</span></div>
+    <div class="bar-row mono"><span>Competition</span><div class="bar"><i style="width:90%"></i></div><span>90</span></div>
+    <div class="bar-row mono"><span>Saturation</span><div class="bar"><i style="width:64%"></i></div><span>64</span></div>
+    <div class="bar-row mono"><span>Opportunity</span><div class="bar"><i style="width:48%"></i></div><span>48</span></div>
+    <div class="chat" style="margin-top:12px"><div class="msg ai">Competition is high at 90 versus solid demand at 76, so the opportunity score is 48 and the verdict is UNDERPERFORM. A reasonable selling band is $14.99–$19.99, at or just below the $19.99 median.</div></div>
+  </div>
+</div></section>
+
+<section class="feature" id="compete"><div class="wrap grid2">
+  <div>
+    <span id="competitors" class="hx-anchor"></span><span id="stores" class="hx-anchor"></span>
+    <div class="mod-ico mono">02</div>
+    <h2>See who you'd compete with, and what it costs to source</h2>
+    <p class="sub">Who already sells it, how concentrated the market is, where prices sit, and what suppliers charge. Which sources you get depends on your plan.</p>
+    <ul class="checks"><li>Competitor Intelligence from live Google Shopping listings (all plans)</li><li>Meta Ad Library public ads (all plans) <span class="chip live">Live</span></li><li>TikTok videos &amp; hashtag views and supplier search with landed cost (Plus and up) <span class="chip live">Live</span></li><li>Shopify competitor stores (Pro) <span class="chip live">Live</span> · Amazon data (Pro) <span class="chip soon">Soon · DataForSEO</span></li><li>Store Intelligence profiles <span class="chip early">Early access</span></li></ul>
+    <p class="hx-links mono"><a href="competitors.html">Competitor Intelligence →</a><a href="suppliers.html">Supplier Intelligence →</a><a href="stores.html">Store Intelligence →</a></p>
+  </div>
+  <div class="mock reveal">
+    <div class="mock-head mono"><span>COMPETITION · MAGNETIC PHONE MOUNT · US</span><span class="tag-live">REAL REPORT · GOOGLE</span></div>
+    <div class="alert-row mono"><span>Google Shopping listings</span><span>65 from 29 sellers</span></div>
+    <div class="alert-row mono"><span>Price range</span><span>$6.68–$69</span></div>
+    <div class="alert-row mono"><span>Median price</span><span>$19.99</span></div>
+    <div class="alert-row mono"><span>Top-3 listing share</span><span>34%</span></div>
+    <div class="alert-row mono"><span>Largest single seller</span><span>12% of listings</span></div>
+    <p class="fine muted" style="margin:10px 4px 0">From the public sample report, Nov 12, 2026. Supplier and ad data were not part of that run.</p>
+  </div>
+</div></section>
+
+<section class="feature" id="watch"><div class="wrap grid2">
+  <div>
+    <span id="terminal" class="hx-anchor"></span><span id="dashboard" class="hx-anchor"></span>
+    <div class="mod-ico mono">03</div>
+    <h2>Keep watching the market after you decide</h2>
+    <p class="sub">Markets move. Your dashboard keeps every report, the Market Terminal charts how a market changes over time, and Market Watch alerts you when something meaningful shifts.</p>
+    <ul class="checks"><li>Dashboard with every report, verdict and credit balance</li><li>Market Terminal: charts, screener, heatmap, indices and backtest</li><li>Market Watch: score, price and demand alerts by email</li><li>History depth grows with your plan</li></ul>
+    <p class="hx-links mono"><a href="terminal.html">Open the Market Terminal →</a><a href="app.html">App preview →</a></p>
+  </div>
+  <div class="mock reveal">
+    <div class="mock-head mono"><span>MARKET WATCH · ALERT RULES</span><span class="tag-example">HOW IT WORKS</span></div>
+    <div class="alert-row mono"><span><span class="a">●</span> Opportunity score</span><span>changes by 5+ points</span></div>
+    <div class="alert-row mono"><span><span class="a">●</span> Verdict</span><span>moves up or down a level</span></div>
+    <div class="alert-row mono"><span><span class="a">●</span> Median price</span><span>crosses your target</span></div>
+    <div class="alert-row mono"><span><span class="a">●</span> Search demand</span><span>rises or falls sharply</span></div>
+    <p class="fine muted" style="margin:10px 4px 0">Rule types you can set. Your own alerts appear in your dashboard once you watch a product.</p>
+  </div>
+</div></section>
+</div>
+
+<!-- DATA SOURCES (labels match plans, pricing and FAQ) -->
+<section class="sources" data-sources aria-labelledby="sources-title">
+  <div class="wrap">
+    <header class="sources-head">
+      <h2 id="sources-title" class="kicker mono">DATA SOURCES</h2>
+      <p class="sources-caption">What each plan includes. Research reports use Google Shopping &amp; Search on every plan; the other sources run in Supplier Intelligence. <a href="pricing.html#compare-plans">Compare plans →</a></p>
+    </header>
+    <ul class="sources-grid" data-float-cards>
+      <li class="sources-cell">
+        <div class="sources-card is-live src-search" aria-label="Search, live data source">
+          <svg class="sources-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Search</title><path fill="currentColor" d="M10.5 3.5a7 7 0 1 0 4.43 12.42l3.32 3.33a1 1 0 0 0 1.42-1.42l-3.33-3.32A7 7 0 0 0 10.5 3.5zm0 2a5 5 0 1 1 0 10 5 5 0 0 1 0-10z"/></svg>
+          <div class="sources-copy">
+            <div class="sources-name">Search</div>
+            <div class="sources-sub">Google Shopping + Search</div>
+          </div>
+          <span class="chip live"><span class="dot live"></span>Live · All plans</span>
+        </div>
+      </li>
+      <li class="sources-cell">
+        <div class="sources-card src-marketplace" aria-label="Marketplace, soon via DataForSEO">
+          <svg class="sources-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Marketplace</title><path fill="currentColor" d="M8 7V6.2A4 4 0 0 1 12 2.2 4 4 0 0 1 16 6.2V7h3.15c.62 0 1.1.54 1.04 1.15l-1.1 11.1A2.2 2.2 0 0 1 16.91 21.2H7.09a2.2 2.2 0 0 1-2.18-1.95l-1.1-11.1A1.05 1.05 0 0 1 4.85 7H8zm2 0h4V6.2a2 2 0 1 0-4 0V7z"/></svg>
+          <div class="sources-copy">
+            <div class="sources-name">Marketplace</div>
+            <div class="sources-sub">Amazon via DataForSEO</div>
+          </div>
+          <span class="chip soon">Soon · Pro · DataForSEO</span>
+        </div>
+      </li>
+      <li class="sources-cell">
+        <div class="sources-card is-live src-social" aria-label="Social, live data source">
+          <svg class="sources-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Social</title><path fill="currentColor" d="M8.75 3.5a3.75 3.75 0 1 1 0 7.5 3.75 3.75 0 0 1 0-7.5zM1.5 19.25C1.5 15.8 4.55 13 8.75 13s7.25 2.8 7.25 6.25c0 .97-.78 1.75-1.75 1.75H3.25c-.97 0-1.75-.78-1.75-1.75zM16.5 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm-1.64 7.7c2.55.5 4.64 2.55 4.64 5.55 0 .97-.78 1.75-1.75 1.75h-2.4c.7-.85 1.15-1.95 1.15-3.2 0-1.6-.6-3.05-1.64-4.1z"/></svg>
+          <div class="sources-copy">
+            <div class="sources-name">Social</div>
+            <div class="sources-sub">Meta Ad Library (public ads)</div>
+          </div>
+          <span class="chip live"><span class="dot live"></span>Live · All plans</span>
+        </div>
+      </li>
+      <li class="sources-cell">
+        <div class="sources-card is-live src-video" aria-label="Short video, live data source">
+          <svg class="sources-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Short video</title><path fill="currentColor" fill-rule="evenodd" d="M5 3.5h14A2.5 2.5 0 0 1 21.5 6v12A2.5 2.5 0 0 1 19 20.5H5A2.5 2.5 0 0 1 2.5 18V6A2.5 2.5 0 0 1 5 3.5zm5.15 4.35a.9.9 0 0 0-1.35.78v6.74a.9.9 0 0 0 1.35.78l5.85-3.37a.9.9 0 0 0 0-1.56l-5.85-3.37z"/></svg>
+          <div class="sources-copy">
+            <div class="sources-name">Short video</div>
+            <div class="sources-sub">TikTok videos &amp; hashtag views</div>
+          </div>
+          <span class="chip live"><span class="dot live"></span>Live · Plus+</span>
+        </div>
+      </li>
+      <li class="sources-cell">
+        <div class="sources-card is-live src-suppliers" aria-label="Suppliers, live data source">
+          <svg class="sources-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Suppliers</title><path fill="currentColor" d="M12 2.4 21 7.2v9.6L12 21.6 3 16.8V7.2L12 2.4zm0 2.15L6.4 7.5 12 10.45 17.6 7.5 12 4.55zM5 9.05v6.55l6 3.2v-6.55L5 9.05zm14 0-6 3.2v6.55l6-3.2V9.05z"/></svg>
+          <div class="sources-copy">
+            <div class="sources-name">Suppliers</div>
+            <div class="sources-sub">Supplier search &amp; landed cost</div>
+          </div>
+          <span class="chip live"><span class="dot live"></span>Live · Plus+</span>
+        </div>
+      </li>
+      <li class="sources-cell">
+        <div class="sources-card is-live src-storefronts" aria-label="Storefronts, live data source">
+          <svg class="sources-logo" viewBox="0 0 24 24" role="img" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><title>Storefronts</title><path fill="currentColor" d="M3 10.15 4.3 4h15.4L21 10.15c0 1.35-1.05 2.4-2.3 2.4-1.25 0-2.3-1.05-2.3-2.4 0 1.35-1 2.4-2.25 2.4s-2.25-1.05-2.25-2.4c0 1.35-1 2.4-2.25 2.4S7.15 11.5 7.15 10.15c0 1.35-1.05 2.4-2.3 2.4S3 11.5 3 10.15zM5.2 13.75h13.6V20a1 1 0 0 1-1 1h-4.15v-5.15h-3.3V21H6.2a1 1 0 0 1-1-1v-6.25z"/></svg>
+          <div class="sources-copy">
+            <div class="sources-name">Storefronts</div>
+            <div class="sources-sub">Shopify competitor stores</div>
+          </div>
+          <span class="chip live"><span class="dot live"></span>Live · Pro</span>
+        </div>
+      </li>
+    </ul>
   </div>
 </section>
 
@@ -629,7 +471,7 @@
       <li class="step reveal">
         <div class="step-n mono">02</div>
         <h3>We collect the data</h3>
-        <p>Live Google Shopping listings, prices and sellers, plus Google Search volume and demand. Amazon marketplace data (via DataForSEO) is coming soon. Meta Ad Library, TikTok, AliExpress, other supplier marketplaces and Shopify competitor stores are live in Supplier Intelligence.</p>
+        <p>Live Google Shopping listings, prices and sellers, plus Google Search volume and demand. Amazon marketplace data (via DataForSEO) is coming soon. Depending on your plan, Supplier Intelligence adds the Meta Ad Library (all plans), TikTok and supplier marketplaces (Plus and up) and Shopify competitor stores (Pro).</p>
         <div class="step-ui mono"><span class="g">●</span> shopping <span class="g">●</span> search<br><span class="a">◌</span> amazon&nbsp; <span class="g">●</span> ads&nbsp; <span class="g">●</span> shopify</div>
       </li>
       <li class="step reveal">
@@ -711,10 +553,10 @@
     <div class="sec-head">
       <div class="kicker mono">PRICING</div>
       <h2>Start free. Unlock more data as you grow.</h2>
-      <p class="sub">Every plan includes reports, scores and the AI Advisor. Upgrade for deeper data.</p>
+      <p class="sub">Every plan includes reports, scores and the AI Advisor. Upgrade for deeper data. Credits top up any time from the Credit Wallet.</p>
     </div>
     <div class="billing-toggle"><span>Monthly</span><button class="switch" role="switch" aria-checked="false" aria-label="Bill yearly"></button><span>Yearly <span class="save" data-annual-note>2 months free</span></span></div>
-    <div class="pricing" id="pricing-grid"></div>
+    <div class="pricing" id="pricing-grid"><div class="plan"><h3>Free</h3><p class="blurb">Try MarketScope on a real idea.</p><p class="ask mono">See how a report works.</p><div class="price"><span class="amt">$0</span><span class="per">/mo</span></div><div class="billed">Free forever</div><div class="credits">◆ 5 credits (one-time)</div><ul><li>5 one-time credits</li><li>Google Shopping &amp; Search <span class="chip live">Live</span></li><li>Meta Ad Library (public ads) <span class="chip live">Live</span> in Supplier Intelligence</li><li>Demand, Competition, Saturation & Opportunity scores</li><li>Verdict (STRONG BUY → AVOID)</li><li>AI Advisor summary</li><li>Paste & Analyze from a product URL (early access)</li><li>1 Watchlist slot</li><li>Terminal desk (example tape, movers, 7-day charts)</li></ul><a class="btn btn-amber" href="signup.html?plan=free">Start free</a></div><div class="plan"><h3>Starter</h3><p class="blurb">For founders validating their first products.</p><p class="ask mono">Answers “Is there demand?”</p><div class="price"><span class="amt">$19</span><span class="per">/mo</span></div><div class="billed">billed monthly</div><div class="credits">◆ 30 credits / month</div><ul><li>30 credits every month</li><li class="inc">Everything in Free, plus:</li><li>Price-band recommendation</li><li>Competitor Intelligence & 1 tracked store</li><li>PDF / CSV export & saved reports</li><li>Email alerts (5) · compare 2 names</li><li>Indices, calendar, ratings & 30-day history</li></ul><a class="btn btn-amber" href="signup.html?plan=starter" data-static-plan="starter">Choose Starter</a></div><div class="plan popular"><span class="badge-pop">MOST POPULAR</span><h3>Plus</h3><p class="blurb">For active sellers testing multiple markets.</p><p class="ask mono">Answers “How is it being sold?”</p><div class="price"><span class="amt">$49</span><span class="per">/mo</span></div><div class="billed">billed monthly</div><div class="credits">◆ 100 credits / month</div><ul><li>100 credits every month</li><li class="inc">Everything in Starter, plus:</li><li>TikTok videos &amp; hashtag views <span class="chip live">Live</span> in Supplier Intelligence (Creative Center not connected)</li><li>AliExpress, Alibaba, 1688, CJ, Temu and DHgate supplier search with landed cost <span class="chip live">Live</span> in Supplier Intelligence</li><li>Meta ad-account connection (read-only) <span class="chip beta">Beta</span></li><li>Screener, heatmap, backtest, sentiment & compare up to 4</li><li>20 email alerts · 10 tracked stores · 12-month history</li><li>AI Advisor summaries & priority email support</li></ul><a class="btn btn-amber" href="signup.html?plan=plus" data-static-plan="plus">Choose Plus</a></div><div class="plan"><h3>Pro</h3><p class="blurb">For brands and teams making big bets.</p><p class="ask mono">Answers “How much will I make?”</p><div class="price"><span class="amt">$99</span><span class="per">/mo</span></div><div class="billed">billed monthly</div><div class="credits">◆ 200 credits / month</div><ul><li>200 credits every month</li><li class="inc">Everything in Plus, plus:</li><li>Shopify competitor stores — store count, price bands, top stores and newest launches <span class="chip live">Live</span> in Supplier Intelligence</li><li>Amazon listings, pricing, BSR &amp; review velocity <span class="chip soon">Soon · DataForSEO</span></li><li>Margin / ROAS breakeven &amp; profit simulator <span class="chip soon">Coming soon</span></li><li>Unlimited tracked stores, watch slots & 24-month history</li><li>Portfolio desk & white-label PDF reports (early access)</li><li>API access (early access) · 3 team seats</li><li>Priority support & onboarding call</li></ul><a class="btn btn-amber" href="signup.html?plan=pro" data-static-plan="pro">Choose Pro</a></div></div>
     <p class="center"><a class="btn btn-ghost" href="pricing.html">Compare all plans &amp; credit top-ups →</a></p>
     <p class="fine center mono">Prices in USD. Plans and prices may change.</p>
   </div>
@@ -731,8 +573,8 @@
       <details><summary>What exactly does MarketScope analyze?</summary><p>You pick a product and a target market. MarketScope gathers Google Shopping results, competitor stores and prices, search demand and market presence, then turns them into Demand, Competition, Saturation and Opportunity scores with a final verdict.</p></details>
       <details><summary>Does a STRONG BUY mean my product will succeed?</summary><p>No. We don't sell promises. A verdict summarizes what the market data says today. Execution, branding, margins and marketing are still yours. We help you make that decision with far better information.</p></details>
       <details><summary>How is this different from product research or ad-spy tools?</summary><p>Those tools help you find trending products or copy ads. MarketScope starts from the product <em>you</em> already have in mind and tells you whether, and where, it's worth competing.</p></details>
-      <details><summary>What are credits?</summary><p>Credits are how you pay for research. Each plan includes a monthly credit quota, and the Credit Wallet lets you top up with pay-per-use credits whenever you need more.</p></details>
-      <details><summary>Which data sources are included?</summary><p>Live in research reports, on every plan: Google Shopping and Google Search. Live in Supplier Intelligence, for any signed-in account: AliExpress, Alibaba, 1688, CJ Dropshipping, Temu, DHgate, Shopify competitor stores, the Meta Ad Library and TikTok (videos and hashtag views). Amazon marketplace data (via DataForSEO) is coming soon and is not labelled live. Publishing ads to Meta, TikTok or Google, connecting your own Shopify store, and TikTok Creative Center are not live.</p></details>
+      <details><summary>What are credits?</summary><p>Credits are how you pay for research. Each plan includes a monthly credit quota, the cost of an analysis is shown before you run it, and the Credit Wallet lets you top up with pay-per-use credits whenever you need more. <a href="pricing.html#credit-wallet">See how credits work →</a></p></details>
+      <details><summary>Which data sources are included?</summary><p>Live in research reports, on every plan: Google Shopping and Google Search. Live in Supplier Intelligence by plan: the Meta Ad Library (public ads) on Free and up; TikTok videos and hashtag views, plus AliExpress, Alibaba, 1688, CJ Dropshipping, Temu and DHgate, on Plus and up; Shopify competitor stores on Pro. Amazon marketplace data (via DataForSEO) is coming soon on Pro and is not labelled live. Publishing ads to Meta, TikTok or Google, connecting your own Shopify store, and TikTok Creative Center are not live.</p></details>
       <details><summary>Which markets are supported?</summary><p>Major e-commerce markets such as the US, the UK and EU countries are supported today, and we are expanding from there. If you need a market that is not listed yet, tell us via the contact form.</p></details>
       <details><summary>How do I get started?</summary><p>Create a free account. You get 5 credits to run live Google Shopping and Google Search reports right away. Upgrade when you need more credits or deeper workspace tools.</p></details>
     </div>
@@ -744,11 +586,12 @@
   <div class="wrap narrow center">
     <div class="kicker mono">GET STARTED</div>
     <h2>Stop guessing. Start measuring.</h2>
-    <p class="sub">Create a free account and get <b class="amber">5 credits</b> to run live Google Shopping &amp; Search reports.</p>
+    <p class="sub">Create a free account and get <b class="amber">5 credits</b> to run live Google Shopping &amp; Search reports. No credit card required.</p>
     <p><a class="btn btn-amber" href="signup.html">Start free — 5 credits</a> <a class="btn btn-ghost" href="demo.html">View a real report</a></p>
   </div>
 </section>
 </main>
+
 <footer class="footer">
   <div class="wrap trust-strip">
     <span class="tb"><i>◆</i> Stripe payments</span><span class="tb"><i>◆</i> GDPR-minded by design</span><span class="tb"><i>◆</i> Encrypted in transit (TLS)</span><span class="tb"><i>◆</i> Transparent methodology</span><span class="tb"><i>◆</i> No promises, just data</span>
@@ -771,15 +614,10 @@
   <p><b>Cookies &amp; local storage.</b> We use essential storage to run this site and remember your choices. Optional analytics are off unless you allow them. <a href="cookies.html">Cookie Policy</a></p>
   <div class="cookie-actions"><button class="btn btn-sm btn-ghost" data-consent="essential">Essential only</button><button class="btn btn-sm btn-amber" data-consent="all">Accept all</button></div>
 </div>
-<script src="assets/js/config.js"></script>
-<script src="assets/js/import-url.js"></script>
-<script type="module" src="assets/js/leads.js"></script>
+<script src="assets/js/config.js" defer></script>
+<script src="assets/js/import-url.js" defer></script>
 <script src="assets/js/main.js" defer></script>
-<script src="assets/js/source-stack.js" defer></script>
-<script src="assets/js/market-data.js"></script>
-<script src="assets/js/trading-chart.js"></script>
-<script src="assets/js/live-report.js"></script>
-<script src="assets/js/stripe-prices.js"></script>
+<script src="assets/js/stripe-prices.js" defer></script>
 <script type="module" src="assets/js/billing.js"></script>
 <script type="module" src="assets/js/auth.js"></script>
 </body>

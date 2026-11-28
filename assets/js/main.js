@@ -117,7 +117,10 @@
     }
 
     var links = $(".nav-links");
-    if (links && !links.querySelector("[data-ws-nav]")) {
+    /* Nav v2 (Product · Solutions · Resources · Pricing · Josy) ships complete in the HTML.
+       The legacy injections below only run on pages that still carry the old header. */
+    var NAV_V2 = !!(links && links.getAttribute("data-nav") === "v2");
+    if (links && !NAV_V2 && !links.querySelector("[data-ws-nav]")) {
       var g = document.createElement("div");
       g.className = "nav-group"; g.setAttribute("data-ws-nav", "");
       g.innerHTML = '<button class="nav-trigger" aria-expanded="false">Workspace' + CHEV + '</button><div class="mega"><div class="mega-in" data-nav-sections="1">' + mmSections(WS) + "</div></div>";
@@ -142,7 +145,7 @@
         else if (after) after.parentNode.insertBefore(a, after.nextSibling);
         else container.appendChild(a);
       }
-      $$(".nav-group").forEach(function (grp) {
+      if (!NAV_V2) $$(".nav-group").forEach(function (grp) {
         var tr = grp.querySelector(".nav-trigger");
         if (!tr || tr.textContent.replace(/\s+/g, " ").trim().indexOf("Resources") !== 0) return;
         addIfMissing(grp.querySelector(".mega-in"), "guides.html", {
@@ -151,7 +154,7 @@
           first: true
         });
       });
-      $$("#mobile-menu .mob-group, .mobile-menu .mob-group").forEach(function (grp) {
+      if (!NAV_V2) $$("#mobile-menu .mob-group, .mobile-menu .mob-group").forEach(function (grp) {
         var lab = grp.querySelector(".mob-label");
         if (!lab || lab.textContent.trim().toUpperCase() !== "RESOURCES") return;
         var blog = grp.querySelector('a[href="blog.html"]');
@@ -184,7 +187,7 @@
     }
 
     /* Josy: turn the plain link into a labelled mega menu (Assistant / Campaigns). */
-    if (links && !links.querySelector("[data-josy-nav]")) {
+    if (links && !NAV_V2 && !links.querySelector("[data-josy-nav]")) {
       var josyLink = links.querySelector("a.nav-plain.nav-josy, a.nav-plain[href='josy.html']");
       if (josyLink) {
         var jg = document.createElement("div");
@@ -196,7 +199,7 @@
     }
 
     /* Top-level Exchange, next to Pricing, so it is visible without opening Workspace. */
-    if (links && !links.querySelector("[data-x-nav]")) {
+    if (links && !NAV_V2 && !links.querySelector("[data-x-nav]")) {
       var ex = document.createElement("a");
       ex.href = "exchange.html";
       ex.className = "nav-plain";
@@ -207,7 +210,7 @@
     }
 
     var mob = $("#mobile-menu");
-    if (mob && !mob.querySelector("[data-ws-mob]")) {
+    if (mob && !NAV_V2 && !mob.querySelector("[data-ws-mob]")) {
       var m = document.createElement("div");
       m.className = "mob-group"; m.setAttribute("data-ws-mob", "");
       m.setAttribute("role", "group");
@@ -226,7 +229,7 @@
       if (ref && ref.nextSibling) mob.insertBefore(m, ref.nextSibling); else mob.appendChild(m);
     }
 
-    if (mob && !mob.querySelector("[data-x-mob]")) {
+    if (mob && !NAV_V2 && !mob.querySelector("[data-x-mob]")) {
       var xg = document.createElement("div");
       xg.className = "mob-group"; xg.setAttribute("data-x-mob", "");
       xg.setAttribute("role", "group");
