@@ -285,7 +285,7 @@ function passwordStrength(pw) {
   if (/[^A-Za-z0-9]/.test(pw)) score += 1;
   if (score <= 2) return { label: "Weak", level: 1, hint: "Add a number, a symbol, or mix upper and lower case." };
   if (score <= 3) return { label: "Fair", level: 2, hint: "Good start. A longer password or a symbol will make it stronger." };
-  return { label: "Strong", level: 3, hint: "Strong password." };
+  return { label: "Strong", level: 3, hint: "hard to guess. Good to go." };
 }
 
 function bindStrength(input, meter) {
@@ -300,6 +300,25 @@ function bindStrength(input, meter) {
   }
   input.addEventListener("input", paint);
   paint();
+}
+
+/* ---------- show / hide password ---------- */
+function bindPasswordToggles() {
+  $$("[data-pw-toggle]").forEach(function (btn) {
+    if (btn.getAttribute("data-bound")) return;
+    btn.setAttribute("data-bound", "1");
+    var input = document.getElementById(btn.getAttribute("aria-controls"));
+    if (!input) { btn.hidden = true; return; }
+    btn.setAttribute("aria-label", "Show password");
+    btn.addEventListener("click", function () {
+      var show = input.type === "password";
+      input.type = show ? "text" : "password";
+      btn.textContent = show ? "Hide" : "Show";
+      btn.setAttribute("aria-pressed", show ? "true" : "false");
+      btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+      try { input.focus({ preventScroll: true }); var n = input.value.length; input.setSelectionRange(n, n); } catch (e) { /* ignore */ }
+    });
+  });
 }
 
 /* ---------- OAuth ---------- */
@@ -445,9 +464,9 @@ async function initSignup() {
     var name = ($("#s-name") || form.name).value.trim();
     var email = ($("#s-email") || form.email).value.trim();
     var password = ($("#s-pass") || form.password).value;
-    var confirm = ($("#s-pass2") || {}).value || "";
+    var confirmEl = $("#s-pass2");
     var terms = form.querySelector("input[type=checkbox]");
-    var planEl = form.querySelector("input[name=plan]:checked");
+    var planEl = form.querySelector("input[name=plan]:checked") || form.querySelector("input[type=hidden][name=plan]");
     var plan = planEl ? planEl.value : "free";
     var msg = $(".form-msg", form);
     var btn = $("button[type=submit]", form);
@@ -455,7 +474,8 @@ async function initSignup() {
     if (!name) { setMsg(msg, "Please enter your name."); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setMsg(msg, "Please enter a valid email address."); return; }
     if (password.length < 8) { setMsg(msg, "Password must be at least 8 characters."); return; }
-    if (password !== confirm) { setMsg(msg, "Passwords don’t match."); if ($("#s-pass2")) $("#s-pass2").focus(); return; }
+    /* Confirm field is optional: sign-up uses a Show/Hide toggle instead. */
+    if (confirmEl && password !== confirmEl.value) { setMsg(msg, "Passwords don’t match."); confirmEl.focus(); return; }
     if (terms && !terms.checked) { setMsg(msg, "Please agree to the Terms and Privacy Policy."); return; }
 
     btn.disabled = true;
@@ -1328,6 +1348,7 @@ async function initReports() {
 /* ---------- boot ---------- */
 async function boot() {
   try { applyAppearance(); bindShortcuts(); } catch (e) { /* never block the page */ }
+  try { bindPasswordToggles(); } catch (e) { /* ignore */ }
   try {
     await refreshNav();
   } catch (e) {
@@ -1345,9 +1366,14 @@ async function boot() {
     else bindOAuthButtons();
   } catch (e) {
     if (page === "login" || page === "signup" || page === "reset") {
-      showLaunchingNotice();
       var msg = $(".form-msg");
-      setMsg(msg, "Accounts launching soon. You can still browse the site.", false);
+      if (configured()) {
+        /* Keys are set, so this is a load/network failure, not “launching soon”. */
+        setMsg(msg, "We couldn’t reach the sign-in service. Check your connection and refresh the page.", false);
+      } else {
+        showLaunchingNotice();
+        setMsg(msg, "Accounts launching soon. You can still browse the site.", false);
+      }
     }
   }
 

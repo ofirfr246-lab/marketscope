@@ -605,6 +605,19 @@
     var want = (location.search.match(/plan=(\w+)/) || [])[1] || "free";
     pp.innerHTML = C.plans.map(function (p) { return '<label><input type="radio" name="plan" value="' + p.id + '"' + (p.id === want ? " checked" : "") + ">" + p.name + "<small>" + (p.price ? money(p.price) + "/mo" : "Free") + "</small></label>"; }).join("");
   }
+  // signup plan summary (plan comes from pricing links: signup.html?plan=plus)
+  var ph = $("[data-plan-hidden]");
+  if (ph) {
+    var wantId = ((location.search.match(/[?&]plan=(\w+)/) || [])[1] || "free").toLowerCase();
+    var chosen = null;
+    C.plans.forEach(function (p) { if (p.id === wantId) chosen = p; });
+    if (!chosen) chosen = C.plans[0];
+    ph.value = chosen.id;
+    var sn = $("[data-plan-summary-name]"), sp = $("[data-plan-summary-price]"), sx = $("[data-plan-summary-note]");
+    if (sn) sn.textContent = chosen.name;
+    if (sp) sp.textContent = chosen.price ? money(chosen.price) + "/mo" : (chosen.credits + " credits");
+    if (sx && chosen.price) sx.textContent = "You start on Free with 5 credits. After you confirm your email you can check out for " + chosen.name + " — paid credits are added once Stripe confirms payment. No card needed now.";
+  }
 
   /* ---------- forms (localStorage + optional Supabase leads insert) ---------- */
   var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

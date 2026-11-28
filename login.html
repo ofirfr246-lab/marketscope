@@ -38,7 +38,7 @@
     <a href="index.html" class="brand"><img src="favicon.svg" alt="" width="30" height="30"><span>Market<b>Scope</b></span></a>
     <h1 style="font-size:2rem">Welcome back</h1>
     <p class="muted">Log in to your research desk.</p>
-    <div class="note" data-auth-notice role="status" style="margin:10px 0 20px"><b>Accounts launching soon.</b> Email and Google sign-in are being connected. Nothing you enter on this page is saved until the owner adds the project keys — you can keep browsing the site in the meantime.</div>
+    <div class="note" data-auth-notice role="status" hidden style="margin:10px 0 20px"><b>Accounts launching soon.</b> Email and Google sign-in are being connected. Nothing you enter on this page is saved until the owner adds the project keys — you can keep browsing the site in the meantime.</div>
     <div data-auth-ready>
     <div class="oauth">
     <button class="btn btn-ghost btn-google" type="button" data-oauth="google">
@@ -49,7 +49,7 @@
     <div class="or">or with email</div>
     <form data-auth-form="login" novalidate>
       <div class="field"><label for="l-email">Email</label><input id="l-email" type="email" name="email" required autocomplete="email"></div>
-      <div class="field"><label for="l-pass" style="display:flex;justify-content:space-between">Password <a class="amber" href="#forgot" data-forgot-toggle style="font-size:.8rem">Forgot password?</a></label><input id="l-pass" type="password" name="password" required autocomplete="current-password"></div>
+      <div class="field"><label for="l-pass" style="display:flex;justify-content:space-between">Password <a class="amber" href="#forgot" data-forgot-toggle style="font-size:.8rem">Forgot password?</a></label><div class="pw-wrap"><input id="l-pass" type="password" name="password" required autocomplete="current-password"><button type="button" class="pw-toggle" data-pw-toggle aria-controls="l-pass" aria-pressed="false">Show</button></div></div>
       <button class="btn btn-amber btn-block" type="submit">Log in</button>
       <p class="form-msg" role="status" aria-live="polite" style="margin-top:12px"></p>
     </form>

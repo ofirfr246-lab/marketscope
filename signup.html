@@ -38,7 +38,7 @@
     <a href="index.html" class="brand"><img src="favicon.svg" alt="" width="30" height="30"><span>Market<b>Scope</b></span></a>
     <h1 style="font-size:2rem">Create your account</h1>
     <p class="muted">Start with <b class="amber">5 free credits</b>. No credit card required.</p>
-    <div class="note" data-auth-notice role="status" style="margin:10px 0 20px"><b>Accounts launching soon.</b> Email and Google sign-in are being connected. Nothing you enter on this page is saved until the owner adds the project keys — you can keep browsing the site in the meantime.</div>
+    <div class="note" data-auth-notice role="status" hidden style="margin:10px 0 20px"><b>Accounts launching soon.</b> Email and Google sign-in are being connected. Nothing you enter on this page is saved until the owner adds the project keys — you can keep browsing the site in the meantime.</div>
     <div class="note" data-import-pending hidden style="margin:0 0 16px"><b>Link saved.</b> After you create your account we’ll open <span data-import-url class="mono"></span> on your dashboard so you can run the report. <span class="chip early" style="margin-left:6px">EARLY ACCESS</span></div>
     <div data-auth-ready>
     <div class="oauth">
@@ -49,20 +49,22 @@
     </div>
     <div class="or">or with email</div>
     <form data-auth-form="signup" novalidate>
-      <div class="field"><label>Plan</label></div>
-      <div class="plan-pick" id="plan-pick" role="radiogroup" aria-label="Choose a plan"></div>
-      <p class="muted" style="font-size:.8rem;margin:-4px 0 14px">New accounts start on <b>Free</b> (5 credits). If you pick a paid plan, you’ll be able to check out after you confirm your email. Paid credits are applied after payment is confirmed.</p>
+      <input type="hidden" name="plan" value="free" data-plan-hidden>
+      <div class="plan-summary" data-plan-summary>
+        <span class="plan-summary-name">Plan: <b data-plan-summary-name>Free</b> <small class="mono muted" data-plan-summary-price>5 credits</small></span>
+        <a class="amber" href="pricing.html" data-plan-summary-change>Change</a>
+        <p class="plan-summary-note muted" data-plan-summary-note>Every account starts on Free with 5 credits. No credit card required.</p>
+      </div>
       <div class="field"><label for="s-name">Full name</label><input id="s-name" name="name" required autocomplete="name"></div>
-      <div class="field"><label for="s-email">Work email</label><input id="s-email" type="email" name="email" required autocomplete="email"></div>
+      <div class="field"><label for="s-email">Email</label><input id="s-email" type="email" name="email" required autocomplete="email"></div>
       <div class="field">
         <label for="s-pass">Password</label>
-        <input id="s-pass" type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters">
+        <div class="pw-wrap"><input id="s-pass" type="password" name="password" required minlength="8" autocomplete="new-password" placeholder="At least 8 characters"><button type="button" class="pw-toggle" data-pw-toggle aria-controls="s-pass" aria-pressed="false">Show</button></div>
         <div class="pw-meter" data-pw-meter data-level="0">
           <div class="pw-track"><div class="pw-bar" data-pw-bar></div></div>
           <span class="pw-label" data-pw-label>Use at least 8 characters, mixing letters and numbers.</span>
         </div>
       </div>
-      <div class="field"><label for="s-pass2">Confirm password</label><input id="s-pass2" type="password" name="confirm" required minlength="8" autocomplete="new-password"></div>
       <label class="muted" style="font-size:.82rem;display:flex;gap:8px;align-items:flex-start;margin-bottom:16px"><input type="checkbox" required style="margin-top:4px"> I agree to the <a class="amber" href="terms.html">Terms</a> and <a class="amber" href="privacy.html">Privacy Policy</a>.</label>
       <button class="btn btn-amber btn-block" type="submit">Create account</button>
       <p class="form-msg" role="status" aria-live="polite" style="margin-top:12px"></p>
