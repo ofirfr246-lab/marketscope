@@ -27,6 +27,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/style.css">
+<link rel="stylesheet" href="assets/css/trust.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -88,23 +89,55 @@
     <h1>Security and privacy, built in from day one.</h1>
     <p class="sub">How we protect your data, what we collect, and where we're headed on compliance. We describe our practices and goals honestly; we don't claim certifications we don't hold.</p>
     <div class="note" style="margin-top:18px;max-width:820px"><b>How we operate today:</b> The practices below describe the live system — GitHub Pages, Supabase and Stripe — not a future design. We do not claim certifications we do not hold.</div>
+    <p class="trust-meta mono">Last reviewed: <time datetime="2026-11-29">29 Nov 2026</time></p>
+    <nav class="trust-jump" aria-label="On this page"><a href="#tls">Security practices</a><a href="#providers">Who handles your data</a><a href="#your-data">Your data controls</a><a href="#compliance">Compliance roadmap</a><a href="#disclosure">Report a vulnerability</a></nav>
     <div class="badges" style="justify-content:flex-start"><span class="badge"><i>◆</i> Encrypted in transit (TLS)</span><span class="badge"><i>◆</i> Encryption at rest</span><span class="badge"><i>◆</i> Stripe payments</span><span class="badge"><i>◆</i> GDPR-minded</span><span class="badge"><i>◆</i> Least-privilege access</span></div>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
     <div class="grid3">
-      <div class="card"><div class="mod-ico mono">TLS</div><h3>HTTPS / TLS</h3><p>The site is served only over HTTPS with TLS. Browsers connect to GitHub Pages and to our API hosts on encrypted connections. We do not offer an unencrypted HTTP site.</p></div>
-      <div class="card"><div class="mod-ico mono">AT REST</div><h3>Encryption at rest</h3><p>Application data lives in Supabase (Postgres). Supabase encrypts data at rest. We do not run our own on-disk encryption layer on top of that.</p></div>
-      <div class="card"><div class="mod-ico mono">RLS</div><h3>Row Level Security</h3><p>Supabase Row Level Security (RLS) is enabled on every table in our public schema. Signed-in users can read and change only their own rows, except where a specific policy allows a narrow public action (for example submitting the contact form).</p></div>
-      <div class="card"><div class="mod-ico mono">PAY</div><h3>Payments</h3><p>Card payments are handled by Stripe. MarketScope never stores full card numbers, CVCs or raw card data. Stripe may send us limited billing details such as the last four digits and billing country.</p></div>
-      <div class="card"><div class="mod-ico mono">KEYS</div><h3>Secrets stay server-side</h3><p>The service-role key, Stripe secret keys and other secrets live only in server-side environment variables (Supabase Edge Functions and related backend). The browser receives only the publishable/anon key, which is scoped by RLS.</p></div>
-      <div class="card"><div class="mod-ico mono">DAT</div><h3>Data minimization</h3><p>We collect what we need to run the service: account details, limited billing records and the research you run. We don't sell personal data.</p></div>
-      <div class="card"><div class="mod-ico mono">AI</div><h3>AI &amp; your data</h3><p>Your research is used to generate your reports and to power Josy for your account. We don't use your private research to train public models.</p></div>
-      <div class="card"><div class="mod-ico mono">HOST</div><h3>Infrastructure</h3><p>The marketing and app UI is hosted on GitHub Pages. Authentication, database and edge functions run on Supabase. We do not claim a third-party audit of this stack.</p></div>
+      <div class="card" id="tls"><div class="mod-ico mono">TLS</div><h3>HTTPS / TLS</h3><p>The site is served only over HTTPS with TLS. Browsers connect to GitHub Pages and to our API hosts on encrypted connections. We do not offer an unencrypted HTTP site.</p></div>
+      <div class="card" id="at-rest"><div class="mod-ico mono">AT REST</div><h3>Encryption at rest</h3><p>Application data lives in Supabase (Postgres). Supabase encrypts data at rest. We do not run our own on-disk encryption layer on top of that.</p></div>
+      <div class="card" id="rls"><div class="mod-ico mono">RLS</div><h3>Row Level Security</h3><p>Supabase Row Level Security (RLS) is enabled on every table in our public schema. Signed-in users can read and change only their own rows, except where a specific policy allows a narrow public action (for example submitting the contact form).</p></div>
+      <div class="card" id="payments"><div class="mod-ico mono">PAY</div><h3>Payments</h3><p>Card payments are handled by Stripe. MarketScope never stores full card numbers, CVCs or raw card data. Stripe may send us limited billing details such as the last four digits and billing country.</p></div>
+      <div class="card" id="secrets"><div class="mod-ico mono">KEYS</div><h3>Secrets stay server-side</h3><p>The service-role key, Stripe secret keys and other secrets live only in server-side environment variables (Supabase Edge Functions and related backend). The browser receives only the publishable/anon key, which is scoped by RLS.</p></div>
+      <div class="card" id="data-minimization"><div class="mod-ico mono">DAT</div><h3>Data minimization</h3><p>We collect what we need to run the service: account details, limited billing records and the research you run. We don't sell personal data.</p></div>
+      <div class="card" id="ai"><div class="mod-ico mono">AI</div><h3>AI &amp; your data</h3><p>Your research is used to generate your reports and to power Josy for your account. We don't use your private research to train public models.</p></div>
+      <div class="card" id="infrastructure"><div class="mod-ico mono">HOST</div><h3>Infrastructure</h3><p>The marketing and app UI is hosted on GitHub Pages. Authentication, database and edge functions run on Supabase. We do not claim a third-party audit of this stack.</p></div>
     </div>
 
-    <div class="grid2" style="margin-top:64px;align-items:start">
+    <div class="trust-block" id="providers">
+      <div class="kicker mono">SERVICE PROVIDERS</div>
+      <h2>Who handles your data</h2>
+      <p class="sub">Every outside service that touches your data or your browser when you use MarketScope, what it does for us, and what it receives. If this list changes, we update this page and the review date above.</p>
+      <div class="table-wrap"><table class="data-table trust-table">
+        <thead><tr><th scope="col">PROVIDER</th><th scope="col">WHAT IT DOES</th><th scope="col">WHAT IT RECEIVES</th><th scope="col">WHEN</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Supabase</th><td>Sign-in, database and server functions</td><td>Account details, password hash, sessions, your profile, plan and credits, your reports, and anything you send through site forms</td><td>Whenever you sign in or submit a form</td></tr>
+          <tr><th scope="row">Stripe</th><td>Card payments, subscriptions and the billing portal</td><td>The payment details you enter on Stripe. We get back only limited billing details (for example last four digits and country)</td><td>Only when you pay or manage billing</td></tr>
+          <tr><th scope="row">DataForSEO</th><td>The live Google Shopping and Google Search data in reports</td><td>The product keywords and market you research. Not your name or email</td><td>When you run a report or ask Josy for market data</td></tr>
+          <tr><th scope="row">Google — Gemini API</th><td>Writes Josy's answers</td><td>Your Josy messages and the research context for that conversation</td><td>Only when you chat with Josy</td></tr>
+          <tr><th scope="row">Google — Sign-in</th><td>&ldquo;Continue with Google&rdquo;</td><td>Limited account data, under Google's own policy</td><td>Only if you choose it</td></tr>
+          <tr><th scope="row">Google Fonts</th><td>Delivers the site's web fonts</td><td>Your IP address and browser details, as part of loading the font files</td><td>Every page view</td></tr>
+          <tr><th scope="row">jsDelivr</th><td>Delivers open-source code libraries (sign-in client, charts) to your browser</td><td>Your IP address and browser details, as part of loading the files</td><td>Pages with sign-in or charts</td></tr>
+          <tr><th scope="row">GitHub Pages</th><td>Hosts the website</td><td>Standard web request data such as IP address</td><td>Every page view</td></tr>
+          <tr><th scope="row">Meta</th><td>Optional Meta ad-account connection (beta)</td><td>See the <a href="privacy.html#meta-ad-accounts">Meta section of our Privacy Policy</a></td><td>Only if you connect an ad account</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+
+    <div class="trust-block" id="your-data">
+      <div class="kicker mono">YOUR DATA CONTROLS</div>
+      <h2>Take your data with you, or ask us to delete it</h2>
+      <div class="grid3 trust-controls">
+        <a class="card trust-link" href="settings.html#privacy"><h3>Download your data</h3><p>Settings &rarr; Privacy: download your profile, reports, saved products and tracked stores as JSON, or your report history as CSV.</p><span class="mono trust-go">Open Settings &rarr;</span></a>
+        <a class="card trust-link" href="settings.html#privacy"><h3>Request account deletion</h3><p>Settings &rarr; Privacy: send a deletion request for your account and its data. We handle it by hand and confirm by email to your account address. You can cancel the request until then.</p><span class="mono trust-go">Open Settings &rarr;</span></a>
+        <a class="card trust-link" href="data-deletion.html"><h3>Delete Meta data</h3><p>Disconnect a Meta ad account and delete the Meta data we hold, from Integrations or from Facebook settings, and check a request's status.</p><span class="mono trust-go">How it works &rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="grid2" id="compliance" style="margin-top:64px;align-items:start">
       <div>
         <div class="kicker mono">COMPLIANCE ROADMAP</div>
         <h2>Where we're headed</h2>
@@ -115,7 +148,8 @@
         <tbody>
           <tr><td>GDPR-aligned privacy practices &amp; DPA</td><td><span class="chip beta">IN PROGRESS</span></td></tr>
           <tr><td>Israeli Privacy Protection Law alignment</td><td><span class="chip beta">IN PROGRESS</span></td></tr>
-          <tr><td>Data export &amp; deletion self-service</td><td><span class="chip planned">PLANNED</span></td></tr>
+          <tr><td>Data export (JSON / CSV) in <a href="settings.html#privacy">Settings</a></td><td><span class="chip live">LIVE</span></td></tr>
+          <tr><td>Account deletion request in <a href="settings.html#privacy">Settings</a></td><td><span class="chip live">LIVE</span></td></tr>
           <tr><td>Third-party penetration test</td><td><span class="chip planned">PLANNED</span></td></tr>
           <tr><td>SOC 2 Type I readiness</td><td><span class="chip planned">GOAL</span></td></tr>
         </tbody>
@@ -125,8 +159,8 @@
     <div class="grid2" style="margin-top:64px;align-items:start">
       <div class="prose">
         <h2>Your rights</h2>
-        <p>You can request access to, correction of, or deletion of your personal data at any time. See our <a href="privacy.html">Privacy Policy</a> for details.</p>
-        <h2>Responsible disclosure</h2>
+        <p>You can request access to, correction of, or deletion of your personal data at any time. Export and deletion requests are self-service in <a href="settings.html#privacy">Settings</a>. See our <a href="privacy.html">Privacy Policy</a> for details.</p>
+        <h2 id="disclosure">Responsible disclosure</h2>
         <p>If you believe you've found a security vulnerability, please report it through our <a href="contact.html">contact form</a> (topic: "Security or privacy"). Please give us reasonable time to fix it before public disclosure. We won't take action against good-faith research.</p>
       </div>
       <div class="prose">
@@ -139,7 +173,7 @@
 </main>
 <footer class="footer">
   <div class="wrap trust-strip">
-    <span class="tb"><i>◆</i> Stripe payments</span><span class="tb"><i>◆</i> GDPR-minded by design</span><span class="tb"><i>◆</i> Encrypted in transit (TLS)</span><span class="tb"><i>◆</i> Transparent methodology</span><span class="tb"><i>◆</i> No promises, just data</span>
+    <a class="tb" href="security.html#payments"><i>◆</i> Stripe payments</a><a class="tb" href="security.html#compliance"><i>◆</i> GDPR-minded by design</a><a class="tb" href="security.html#tls"><i>◆</i> Encrypted in transit (TLS)</a><a class="tb" href="methodology.html"><i>◆</i> Transparent methodology</a><a class="tb" href="security.html#providers"><i>◆</i> Who handles your data</a><span class="tb"><i>◆</i> No promises, just data</span>
   </div>
   <div class="wrap foot-grid">
     <div class="foot-brand">
