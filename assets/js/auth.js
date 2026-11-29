@@ -653,6 +653,9 @@ async function initDashboard() {
     var shell = $("[data-dash-shell]");
     if (shell) shell.hidden = false;
     var errBox = $("[data-dash-error]");
+    var ld = $("[data-report-loading]"), em = $("[data-report-empty]");
+    if (ld) ld.hidden = true;
+    if (em) em.hidden = false;
     if (errBox) { errBox.hidden = false; errBox.className = "note"; errBox.innerHTML = "<b>Accounts launching soon.</b> This is a preview of your desk. Sign-in and credits will activate after the owner adds the Supabase keys."; }
     /* Still wire client-side Paste & Analyze detection so the UI works in preview. */
     $$("[data-report-tab]").forEach(function (b) {
@@ -690,8 +693,11 @@ async function initDashboard() {
   var profile = null;
   try { profile = await loadProfile(supabase, session.user); } catch (e) { profile = null; }
 
-  var welcome = $("[data-welcome]");
-  if (welcome) welcome.textContent = "Welcome back, " + displayName(profile, session.user);
+  /* "Welcome back" only once the account has reports; a brand-new account gets "Welcome". */
+  function setWelcome(hasReports) {
+    var welcome = $("[data-welcome]");
+    if (welcome) welcome.textContent = (hasReports ? "Welcome back, " : "Welcome, ") + displayName(profile, session.user);
+  }
 
   function paintProfile(p) {
     profile = p || profile;
@@ -739,7 +745,13 @@ async function initDashboard() {
     var list = $("[data-report-list]");
     var empty = $("[data-report-empty]");
     var count = $("[data-report-count]");
+    var loading = $("[data-report-loading]");
+    var failed = $("[data-report-error]");
+    if (loading) loading.hidden = true;
+    if (failed) failed.hidden = true;
     if (count) count.textContent = String(rows.length);
+    setWelcome(rows.length > 0);
+    try { document.dispatchEvent(new CustomEvent("ms:reports", { detail: { count: rows.length } })); } catch (e) { /* ignore */ }
     if (!list) return;
     if (!rows.length) {
       list.innerHTML = "";
@@ -902,13 +914,37 @@ async function initDashboard() {
     return '<div class="score-card" data-score-key="' + escapeHtml(String(label).toLowerCase()) + '"><div class="ring-plain mono"' + count + ">" + escapeHtml(String(v)) + '</div><div><h3>' + escapeHtml(label) + "</h3><p class='muted'>" + (live ? "Live score" : "Sample score") + "</p></div></div>";
   }
 
+  /* Loading → list | empty | error. Never show "no reports" before we actually know. */
+  function showReportsError(e) {
+    var loading = $("[data-report-loading]");
+    var empty = $("[data-report-empty]");
+    var failed = $("[data-report-error]");
+    if (loading) loading.hidden = true;
+    if (empty) empty.hidden = true;
+    var count = $("[data-report-count]");
+    if (count) count.textContent = "—";
+    setWelcome(false);
+    if (failed) failed.hidden = false;
+    else {
+      var errBox = $("[data-dash-error]");
+      if (errBox) { errBox.hidden = false; errBox.textContent = "Could not load reports: " + friendlyError(e); }
+    }
+    try { document.dispatchEvent(new CustomEvent("ms:reports", { detail: { count: null, error: true } })); } catch (e2) { /* ignore */ }
+  }
+  var retryBtn = $("[data-report-retry]");
+  if (retryBtn) retryBtn.addEventListener("click", async function () {
+    var failed = $("[data-report-error]"), loading = $("[data-report-loading]");
+    if (failed) failed.hidden = true;
+    if (loading) loading.hidden = false;
+    try { reportRows = await loadReports(); renderList(reportRows); } catch (e3) { showReportsError(e3); }
+  });
+
   var reportRows = [];
   try {
     reportRows = await loadReports();
     renderList(reportRows);
   } catch (e) {
-    var errBox = $("[data-dash-error]");
-    if (errBox) { errBox.hidden = false; errBox.textContent = "Could not load reports: " + friendlyError(e); }
+    showReportsError(e);
   }
   var reportQ = new URLSearchParams(location.search).get("report");
   if (reportQ) {

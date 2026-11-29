@@ -2852,3 +2852,42 @@ a.amber{color:var(--text);text-decoration:underline;text-underline-offset:3px}
 /* Nav v2 (redesign 1): wider three-column Product menu so it stays short */
 .nav-links[data-nav="v2"] > .nav-group:first-child .mega-in{width:min(760px,calc(100vw - 200px))}
 .nav-links[data-nav="v2"] > .nav-group:first-child .mm-sec{grid-template-columns:repeat(3,minmax(0,1fr))}
+
+/* ===== Dashboard first-run: getting-started checklist + report list states ===== */
+.gs-card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin:0 0 22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.03)}
+.gs-head{display:flex;justify-content:space-between;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.gs-card h2{font-size:1.15rem;margin:2px 0 4px;letter-spacing:-.015em}
+.gs-sub{margin:0;font-size:.88rem}
+.gs-meta{display:flex;align-items:center;gap:14px}
+.gs-count{font-size:.78rem;color:var(--dim)}
+.gs-hide{font-size:.82rem}
+.gs-bar{height:4px;border-radius:4px;background:var(--line);margin:14px 0 6px;overflow:hidden}
+.gs-bar i{display:block;height:100%;width:0;background:var(--amber);border-radius:4px;transition:width .4s var(--ease,ease)}
+.gs-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px}
+.gs-item{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
+.gs-tick{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line2);display:grid;place-items:center;color:#07080a}
+.gs-tick svg{width:14px;height:14px}
+.gs-item.done .gs-tick{background:var(--green);border-color:var(--green)}
+.gs-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gs-txt b{font-size:.92rem;font-weight:600}
+.gs-txt small{color:var(--muted);font-size:.8rem;line-height:1.4}
+.gs-item.done .gs-txt b{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line2)}
+.gs-item .btn{flex:none}
+.rep-loading{display:grid;gap:8px;margin-top:4px}
+.rep-loading i{display:block;height:44px;border-radius:10px;background:linear-gradient(90deg,var(--panel2) 0%,rgba(255,255,255,.05) 50%,var(--panel2) 100%);background-size:200% 100%;animation:repShimmer 1.3s linear infinite}
+.rep-loading i:nth-child(3){opacity:.7}.rep-loading i:nth-child(4){opacity:.45}
+@keyframes repShimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.rep-loading i{animation:none}.gs-bar i{transition:none}}
+.rep-empty{border:1px dashed var(--line2);border-radius:14px;padding:22px 20px;text-align:center}
+.rep-empty-ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;color:var(--amber);background:rgba(255,176,0,.08);border:1px solid rgba(255,176,0,.3);margin-bottom:10px}
+.rep-empty-ic svg{width:20px;height:20px}
+.rep-empty h3{font-size:1rem;margin:0 0 6px}
+.rep-empty p{font-size:.86rem;margin:0 auto 14px;max-width:42ch;line-height:1.55}
+.rep-empty-actions{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.rep-error{border:1px solid rgba(255,77,94,.4);background:rgba(255,77,94,.06);border-radius:12px;padding:14px 16px;font-size:.88rem;display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.rep-error p{margin:0}.rep-error b{color:var(--red)}
+@media (max-width:640px){
+  .gs-card{padding:16px}
+  .gs-list{grid-template-columns:1fr}
+  .gs-item .btn{min-height:36px}
+}

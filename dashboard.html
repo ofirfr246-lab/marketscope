@@ -86,7 +86,7 @@
     <div class="dash-top">
       <div>
         <div class="kicker mono">DASHBOARD</div>
-        <h1 data-welcome>Welcome back</h1>
+        <h1 data-welcome>Welcome</h1>
         <p class="sub" style="margin:0">Your credits, plan and reports. New reports pull live data via Google Shopping &amp; Search (1 credit).</p>
       </div>
       <div class="hist-top-actions">
@@ -107,8 +107,23 @@
           <button type="button" class="btn btn-sm btn-ghost" data-manage-billing hidden>Manage billing</button>
         </p>
       </div>
-      <div class="stat"><div class="k">REPORTS</div><div class="v" data-report-count>0</div><p>Saved to your account · <a href="reports.html">View history</a></p></div>
+      <div class="stat"><div class="k">REPORTS</div><div class="v" data-report-count>—</div><p>Saved to your account · <a href="reports.html">View history</a></p></div>
     </div>
+    <section class="gs-card" data-getting-started hidden aria-labelledby="gs-title">
+      <div class="gs-head">
+        <div>
+          <div class="kicker mono">GET STARTED</div>
+          <h2 id="gs-title">Get your first verdict</h2>
+          <p class="muted gs-sub">A few short steps. Ticks are based on what your account has actually done.</p>
+        </div>
+        <div class="gs-meta">
+          <span class="mono gs-count" data-gs-count>0 of 5 done</span>
+          <button type="button" class="link-btn gs-hide" data-gs-hide>Hide checklist</button>
+        </div>
+      </div>
+      <div class="gs-bar" role="progressbar" aria-label="Getting started progress" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" data-gs-bar><i></i></div>
+      <ol class="gs-list" data-gs-list></ol>
+    </section>
     <div class="term-launch" aria-label="Market Terminal">
       <a href="terminal.html"><b>TERMINAL</b>Multi-panel desk, tape and charts</a>
       <a href="screener.html"><b>SCREENER</b>Filter the example book</a>
@@ -199,7 +214,20 @@
           </div>
           <a class="btn btn-sm btn-ghost" href="reports.html">View all</a>
         </div>
-        <div class="note" data-report-empty>No reports yet. Run your first one from the form.</div>
+        <div class="rep-loading" data-report-loading aria-busy="true"><span class="sr" role="status">Loading your reports…</span><i></i><i></i><i></i></div>
+        <div class="rep-empty" data-report-empty hidden>
+          <span class="rep-empty-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M7 15l4-4 3 3 5-6"/></svg></span>
+          <h3>Your reports will show up here</h3>
+          <p class="muted">You haven’t run a report yet. Each one gives a verdict, demand, competition and saturation scores, a price range and the top sellers for one product in one market.</p>
+          <div class="rep-empty-actions">
+            <button type="button" class="btn btn-sm btn-amber" data-focus-report>Run your first report</button>
+            <a class="btn btn-sm btn-ghost" href="demo.html">See a real report</a>
+          </div>
+        </div>
+        <div class="rep-error" data-report-error hidden role="alert">
+          <p><b>We couldn’t load your reports.</b> This is usually a temporary connection problem.</p>
+          <button type="button" class="btn btn-sm btn-ghost" data-report-retry>Try again</button>
+        </div>
         <div class="report-list" data-report-list></div>
       </div>
     </div>
@@ -265,5 +293,6 @@
 <script type="module" src="assets/js/ms-welcome.js"></script>
 <script type="module" src="assets/js/price-alerts.js"></script>
 <script src="assets/js/ms-tour.js" defer></script>
+<script src="assets/js/ms-checklist.js" defer></script>
 </body>
 </html>
