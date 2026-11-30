@@ -134,8 +134,8 @@
     if (comps.length) {
       var top3 = comps.slice(0, 3);
       var share3 = top3.reduce(function (s, r) { return s + (Number(r.share) || 0); }, 0);
-      var bits = top3.map(function (r) { return (Number(r.share) * 100).toFixed(0) + "%"; }).join(" + ");
-      setStat("TOP-3 LISTING SHARE", (share3 * 100).toFixed(0) + "%", bits);
+      var bits = top3.map(function (r) { return (Number(r.share) * 100).toFixed(1) + "%"; }).join(" + ");
+      setStat("TOP-3 LISTING SHARE", (share3 * 100).toFixed(1) + "%", bits);
     }
     var table = $("[data-demo-competitors]");
     if (table && comps.length) {
