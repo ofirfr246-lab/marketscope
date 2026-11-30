@@ -1,0 +1,45 @@
+/* Mobile layout for the homepage and the real report only.
+   Every rule is inside a max-width query, so the desktop layout is unchanged.
+   The signed-in account menu is not targeted: these header rules match only
+   while the logged-out "Start free" link is still in the header. */
+
+/* Keep Start free in the sticky header. Log in stays in the mobile menu. */
+@media (max-width: 1060px) {
+  .nav-in:has(> .nav-right > a.nav-cta) {
+    gap: 8px;
+  }
+  .nav-right:has(> a.nav-cta) {
+    display: flex;
+    margin-left: auto;
+    gap: 0;
+    flex: 0 0 auto;
+  }
+  .nav-right:has(> a.nav-cta) > .nav-login {
+    display: none;
+  }
+  .nav-in:has(> .nav-right > a.nav-cta) > .burger {
+    margin-left: 8px;
+    flex: 0 0 auto;
+  }
+}
+
+/* Key metrics: beat the inline repeat(4, 1fr) without removing it. */
+@media (max-width: 600px) {
+  .report-section .stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Homepage text links that use an arrow. Buttons are left as they are. */
+@media (max-width: 600px) {
+  a.hero-link,
+  .hx-links a,
+  .hx-trust a,
+  .sources-caption a,
+  .faq a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+}
