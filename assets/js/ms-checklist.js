@@ -74,7 +74,21 @@
     if (what === "tour" && window.MSTour && window.MSTour.start) { window.MSTour.start(); watchTour(); }
   });
 
+  /* Deep link: dashboard.html#new-report (used by empty states on other pages) opens the
+     report form once the desk has loaded, then drops the hash so a reload doesn't re-scroll. */
+  var deepLinked = false;
+  function maybeDeepLink() {
+    if (deepLinked || location.hash !== "#new-report") return;
+    var shell = document.querySelector("[data-dash-shell]");
+    if (!shell || shell.hidden) return;
+    deepLinked = true;
+    focusReport();
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* ignore */ }
+  }
+  window.addEventListener("hashchange", function () { deepLinked = false; maybeDeepLink(); });
+
   document.addEventListener("ms:reports", function (e) {
+    setTimeout(maybeDeepLink, 0);
     var d = e.detail || {};
     if (d.error) return; /* don't guess progress if reports failed to load */
     reports = typeof d.count === "number" ? d.count : 0;

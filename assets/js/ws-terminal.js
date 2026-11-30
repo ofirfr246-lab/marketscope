@@ -2,7 +2,10 @@ import { $, $$, esc, num, fmt, money, pct, cls, fdate, verdictPill, empty, toast
 
 var S = { sb: null, products: [], watch: [], rules: [], events: [], sel: null };
 var METRIC_LABEL = { opportunity: "Opportunity", demand: "Demand", competition: "Competition", saturation: "Saturation", price_median: "Median price", search_volume: "Search volume" };
-var NO_DATA = '<a class="btn btn-sm btn-amber" href="app.html">Run a live report</a>';
+/* Reports are run on the dashboard (app.html is the public preview page). #new-report focuses the report form. */
+var RUN_URL = "dashboard.html#new-report";
+var NO_DATA = '<a class="btn btn-sm btn-amber" href="' + RUN_URL + '">Run a live report</a>';
+var RUN_GHOST = function (label) { return '<a class="btn btn-sm btn-ghost" href="' + RUN_URL + '">' + esc(label) + "</a>"; };
 
 async function load() {
   var res = await Promise.all([
@@ -69,14 +72,19 @@ function paintMovers() {
   var rows = S.products.filter(function (p) { return p.prev && num(p.latest.opportunity) != null && num(p.prev.opportunity) != null; })
     .map(function (p) { return { p: p, d: p.latest.opportunity - p.prev.opportunity }; }).sort(function (a, b) { return b.d - a.d; });
   var host = $("[data-movers]");
-  if (!rows.length) { host.innerHTML = empty("No movers yet", "Movers need at least two live reports of the same product and market. Re-run a product later to see how it moved."); return; }
+  if (!rows.length) { host.innerHTML = empty("No movers yet", "Movers need at least two live reports of the same product and market. Re-run a product later to see how it moved.", RUN_GHOST("Re-run a report")); return; }
   host.innerHTML = '<table class="ws-table"><thead><tr><th>PRODUCT</th><th class="num">PREV</th><th class="num">LATEST</th><th class="num">CHANGE</th></tr></thead><tbody>' +
     rows.map(function (r) { return '<tr data-row="' + esc(r.p.symbol) + '"><td>' + esc(r.p.product) + ' <span class="ws-mini">' + esc(r.p.market) + '</span></td><td class="num">' + r.p.prev.opportunity + '</td><td class="num">' + r.p.latest.opportunity + '</td><td class="num ' + cls(r.d) + '">' + (r.d > 0 ? "+" : "") + r.d + "</td></tr>"; }).join("") + "</tbody></table>";
 }
 
 function paintWatch() {
   var host = $("[data-watch]");
-  if (!S.watch.length) { host.innerHTML = empty("Your watchlist is empty", "Star a researched product (or ask Josy AI to add one) to follow it here."); return; }
+  if (!S.watch.length) {
+    var sp = prod(S.sel);
+    host.innerHTML = empty("Your watchlist is empty", "Star a researched product (or ask Josy AI to add one) to follow it here.",
+      sp ? '<button type="button" class="btn btn-sm btn-ghost" data-star="' + esc(sp.symbol) + '">☆ Add ' + esc(sp.product) + " to watchlist</button>" : "");
+    return;
+  }
   host.innerHTML = '<table class="ws-table"><thead><tr><th>PRODUCT</th><th>VERDICT</th><th class="num">OPP.</th><th class="num">LAST</th><th></th></tr></thead><tbody>' +
     S.watch.map(function (w) {
       var p = prod(w.product_key + "|" + w.market), s = p && p.latest;
@@ -107,7 +115,7 @@ function paintCountries() {
   S.products.forEach(function (p) { (by[p.key] = by[p.key] || []).push(p); });
   var multi = Object.keys(by).filter(function (k) { return by[k].length > 1; });
   var host = $("[data-countries]");
-  if (!multi.length) { host.innerHTML = empty("No country comparison yet", "Research the same product in two or more markets (for example US and UK) to compare them side by side."); return; }
+  if (!multi.length) { host.innerHTML = empty("No country comparison yet", "Research the same product in two or more markets (for example US and UK) to compare them side by side.", RUN_GHOST("Research another market")); return; }
   host.innerHTML = multi.map(function (k) {
     return '<div style="margin-bottom:12px"><b>' + esc(by[k][0].product) + '</b><div class="ws-table-wrap"><table class="ws-table"><thead><tr><th>MARKET</th><th>VERDICT</th><th class="num">OPP.</th><th class="num">DEMAND</th><th class="num">COMP.</th><th class="num">MEDIAN PRICE</th><th class="num">SEARCHES/MO</th></tr></thead><tbody>' +
       by[k].map(function (p) { var s = p.latest; return "<tr><td>" + esc(p.market) + "</td><td>" + verdictPill(s.verdict) + '</td><td class="num">' + fmt(s.opportunity, 0) + '</td><td class="num">' + fmt(s.demand, 0) + '</td><td class="num">' + fmt(s.competition, 0) + '</td><td class="num">' + money(s.price_median, s.currency) + '</td><td class="num">' + fmt(s.search_volume, 0) + "</td></tr>"; }).join("") + "</tbody></table></div></div>";
@@ -140,13 +148,48 @@ function paintRules() {
 
 function paintEvents() {
   var host = $("[data-events]");
-  if (!S.events.length) { host.innerHTML = empty("No alerts yet", "When a new live report matches one of your rules, the alert lands here."); return; }
+  if (!S.events.length) {
+    host.innerHTML = empty("No alerts yet", S.rules.length ? "When a new live report matches one of your rules, the alert lands here." : "Add an alert rule first. When a new live report matches it, the alert lands here.",
+      !S.rules.length && S.products.length ? '<button type="button" class="btn btn-sm btn-ghost" data-focus-rule>Add alert rule</button>' : "");
+    return;
+  }
   host.innerHTML = '<table class="ws-table"><tbody>' + S.events.map(function (e) {
     return "<tr" + (e.read_at ? "" : ' class="sel"') + '><td><span class="chip ' + (e.kind === "exchange" ? "early" : "live") + '">' + esc(e.kind.toUpperCase()) + "</span> " + esc(e.message) + '</td><td class="num ws-mini">' + fdate(e.created_at, true) + "</td></tr>";
   }).join("") + "</tbody></table>";
 }
 
-function paint() { paintKpis(); paintChart(); paintFocus(); paintMovers(); paintWatch(); paintHeat(); paintCountries(); paintAll(); paintRules(); paintEvents(); }
+/* First run: no live reports yet. Instead of a wall of empty panels, show one card that says what fills
+   each part of the terminal, with one primary action. Panels that can already hold the user's own data
+   (watchlist items added by Josy, exchange alerts) stay visible. Nothing here is sample data. */
+function panels() { return $$(".term-desk > section"); }
+function setPanels(firstRun) {
+  panels().forEach(function (sec, i) {
+    if (i === 0) return; /* KPI strip / first-run card */
+    var keep = !firstRun || (S.watch.length && sec.querySelector("[data-watch]")) || (S.events.length && sec.querySelector("[data-events]"));
+    sec.hidden = !keep;
+  });
+}
+function paintFirstRun() {
+  var steps = [
+    ["Run your first live report", "1 credit. Fills the history chart, the focus panel and your product list.", ""],
+    ["Re-run the same product later", "Two snapshots of one product and market start a trend line and show it under Movers.", ""],
+    ["Research it in a second market", "The same product in two markets (for example US and UK) appears in Country comparison.", ""],
+    ["Star it or add an alert rule", "Follow a product on your watchlist, or get an alert when a new report crosses a threshold.", ""]
+  ];
+  $("[data-kpis]").innerHTML = '<div class="ws-first" role="region" aria-labelledby="ws-first-t">' +
+    '<div class="ws-first-head"><div class="kicker mono">GET STARTED</div><h2 id="ws-first-t">No live reports yet.</h2>' +
+    '<p class="muted">This terminal only charts reports you run yourself. Until then it stays empty — no sample numbers.</p></div>' +
+    '<ol class="ws-first-steps">' + steps.map(function (s, i) {
+      return '<li><span class="ws-first-n mono" aria-hidden="true">' + (i + 1) + '</span><div><b>' + esc(s[0]) + "</b><span>" + esc(s[1]) + "</span></div></li>";
+    }).join("") + "</ol>" +
+    '<div class="ws-first-acts">' + NO_DATA + '<a class="btn btn-sm btn-ghost" href="demo.html">See a real report</a></div></div>';
+}
+function paint() {
+  var firstRun = !S.products.length;
+  setPanels(firstRun);
+  if (firstRun) { paintFirstRun(); paintWatch(); paintRules(); paintEvents(); return; }
+  paintKpis(); paintChart(); paintFocus(); paintMovers(); paintWatch(); paintHeat(); paintCountries(); paintAll(); paintRules(); paintEvents();
+}
 
 async function toggleStar(sym) {
   var p = prod(sym); if (!p) return;
@@ -164,6 +207,12 @@ function bind() {
   $("[data-metric]").addEventListener("change", paintChart);
   document.addEventListener("click", async function (e) {
     var t = e.target;
+    if (t.closest("[data-focus-rule]")) {
+      var th = $("[data-alert-form]").threshold;
+      th.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "center" });
+      setTimeout(function () { try { th.focus({ preventScroll: true }); } catch (x) { th.focus(); } }, 250);
+      return;
+    }
     var star = t.closest("[data-star]"); if (star) { e.stopPropagation(); return toggleStar(star.getAttribute("data-star")); }
     var un = t.closest("[data-unwatch]"); if (un) { e.stopPropagation(); var r = await S.sb.from("research_watchlist").delete().eq("id", un.getAttribute("data-unwatch")); if (r.error) toast(errMsg(r.error)); return refresh(); }
     var del = t.closest("[data-rule-del]"); if (del) { var r2 = await S.sb.from("market_alerts").delete().eq("id", del.getAttribute("data-rule-del")); if (r2.error) toast(errMsg(r2.error)); return refresh(); }

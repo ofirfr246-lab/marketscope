@@ -455,7 +455,7 @@
       return '<div class="hist-empty">' +
         "<h2>No reports yet</h2>" +
         "<p>Run your first market report from the dashboard. Live reports are saved to your account and will show up here. You will only see your own reports.</p>" +
-        '<a class="btn btn-amber" href="dashboard.html">Run a report</a>' +
+        '<a class="btn btn-amber" href="dashboard.html#new-report">Run a report</a>' +
       "</div>";
     }
     var n = activeFilterCount(state);
