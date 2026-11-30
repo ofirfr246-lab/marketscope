@@ -577,12 +577,16 @@
       }).join("");
     });
     $$("[data-annual-note]").forEach(function (e) { e.textContent = (C.annualMonthsFree || 2) + " months free"; });
+    renderMatrix();
   }
-  if ($("#pricing-grid")) renderPlans();
-  $$(".switch").forEach(function (sw) { sw.addEventListener("click", function () { yearly = !yearly; sw.setAttribute("aria-checked", String(yearly)); renderPlans(); }); });
-  var mx = $("#matrix");
-  if (mx) {
-    var head = "<thead><tr><th>Feature</th>" + C.plans.map(function (p) { return '<th class="' + (p.popular ? "hl" : "") + '">' + p.name + '<br><span class="muted" style="font-weight:400">' + money(p.price) + "/mo</span></th>"; }).join("") + "</tr></thead>";
+  function renderMatrix() {
+    var mx = $("#matrix");
+    if (!mx) return;
+    var m = C.annualMonthsFree || 0;
+    var head = "<thead><tr><th>Feature</th>" + C.plans.map(function (p) {
+      var priceLabel = p.price === 0 ? money(0) + "/mo" : yearly ? money(Math.round(p.price * (12 - m) / 12)) + "/mo yearly" : money(p.price) + "/mo";
+      return '<th class="' + (p.popular ? "hl" : "") + '">' + p.name + '<br><span class="muted" style="font-weight:400">' + priceLabel + "</span></th>";
+    }).join("") + "</tr></thead>";
     var body = C.matrix.map(function (r) {
       if (r.group) return '<tr class="grp"><th colspan="' + (C.plans.length + 1) + '">' + r.group.toUpperCase() + "</th></tr>";
       return "<tr><th>" + r[0] + "</th>" + r.slice(1).map(function (v, i) { var hl = C.plans[i] && C.plans[i].popular ? " hl" : "";
@@ -595,6 +599,9 @@
     }).join("");
     mx.innerHTML = head + "<tbody>" + body + "</tbody>";
   }
+  if ($("#pricing-grid")) renderPlans();
+  else renderMatrix();
+  $$(".switch").forEach(function (sw) { sw.addEventListener("click", function () { yearly = !yearly; sw.setAttribute("aria-checked", String(yearly)); renderPlans(); }); });
   var tu = $("#topups");
   if (tu) tu.innerHTML = C.topups.map(function (t) {
     return '<div class="topup">' + (t.tag ? '<span class="t chip live">' + t.tag + "</span>" : "") + '<span class="c">' + t.credits + ' <small class="muted" style="font-size:.9rem">credits</small></span><span class="p">' + money(t.price) + '</span><span class="u">' + money(t.price / t.credits) + ' per credit · kept while your account is active</span><button type="button" class="btn btn-sm btn-amber" data-checkout-topup="' + t.credits + '">Buy ' + t.credits + " credits</button></div>";
