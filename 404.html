@@ -12,7 +12,7 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Page not found — MarketScope</title>
+<title>We couldn't find that page. — MarketScope</title>
 <meta name="description" content="This page could not be found.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#07080a">
@@ -20,14 +20,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MarketScope">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Page not found — MarketScope">
+<meta property="og:title" content="We couldn't find that page. — MarketScope">
 <meta property="og:description" content="This page could not be found.">
 <meta property="og:image" content="https://ofirfr246-lab.github.io/marketscope/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="MarketScope — product research and market intelligence for e-commerce">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Page not found — MarketScope">
+<meta name="twitter:title" content="We couldn't find that page. — MarketScope">
 <meta name="twitter:description" content="This page could not be found.">
 <meta name="twitter:image" content="https://ofirfr246-lab.github.io/marketscope/assets/og-image.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -50,10 +50,18 @@
 <main id="main">
 <section class="nf"><div class="wrap narrow">
   <div class="code404">404</div>
-  <p class="mono muted" style="margin:10px 0 6px">This page was not found</p>
-  <h1 style="font-size:2rem">This page isn't in our market data.</h1>
-  <p class="sub center">The link may be broken or the page may have moved.</p>
-  <a class="btn btn-amber" href="index.html">Back to home</a><a class="btn btn-ghost" href="demo.html">View sample report</a>
+  <h1 style="font-size:2rem">We couldn't find that page.</h1>
+  <p class="sub center" id="nf-asked"></p>
+  <p class="sub center" id="nf-suggest" hidden></p>
+  <nav aria-label="Helpful pages" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:8px">
+    <a class="btn btn-sm btn-ghost" href="pricing.html">Pricing</a>
+    <a class="btn btn-sm btn-ghost" href="guides.html">Guides</a>
+    <a class="btn btn-sm btn-ghost" href="methodology.html">Methodology</a>
+    <a class="btn btn-sm btn-ghost" href="docs.html">API &amp; docs</a>
+    <a class="btn btn-sm btn-ghost" href="status.html">Status</a>
+    <a class="btn btn-sm btn-ghost" href="contact.html">Contact</a>
+  </nav>
+  <p style="margin-top:22px"><a class="btn btn-amber" href="index.html">Back to home</a></p>
 </div></section>
 </main>
 <footer class="footer">
@@ -83,5 +91,90 @@
 <script type="module" src="assets/js/leads.js"></script>
 <script src="assets/js/main.js" defer></script>
 <script type="module" src="assets/js/auth.js"></script>
+<script>
+/* Same-origin sitemap only. No cookies, no localStorage, no third-party requests.
+   The requested path is written with textContent, never as HTML. */
+(function () {
+  var asked = document.getElementById("nf-asked");
+  var suggest = document.getElementById("nf-suggest");
+  if (!asked || !suggest) return;
+  asked.textContent = "You asked for " + location.pathname + location.search;
+
+  function lev(a, b) {
+    var m = a.length, n = b.length, i, j, prev, cur, tmp, cost, del, ins, sub;
+    if (!m) return n;
+    if (!n) return m;
+    prev = new Array(n + 1);
+    cur = new Array(n + 1);
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (j = 1; j <= n; j++) {
+        cost = a.charCodeAt(i - 1) === b.charCodeAt(j - 1) ? 0 : 1;
+        del = prev[j] + 1;
+        ins = cur[j - 1] + 1;
+        sub = prev[j - 1] + cost;
+        cur[j] = del < ins ? (del < sub ? del : sub) : (ins < sub ? ins : sub);
+      }
+      tmp = prev;
+      prev = cur;
+      cur = tmp;
+    }
+    return prev[n];
+  }
+  function norm(p) {
+    var s = String(p || "").toLowerCase().split("?")[0].split("#")[0];
+    s = s.replace(/\/+$/, "").replace(/\.html$/, "").replace(/^\/marketscope(?=\/|$)/, "");
+    return s || "/";
+  }
+  function sim(a, b) {
+    if (a === b) return 1;
+    var mx = Math.max(a.length, b.length);
+    return mx ? 1 - lev(a, b) / mx : 0;
+  }
+  function last(p) {
+    var parts = norm(p).split("/").filter(Boolean);
+    return parts.length ? parts[parts.length - 1] : "";
+  }
+
+  fetch("sitemap.xml", { credentials: "omit", cache: "no-store" })
+    .then(function (r) { if (!r.ok) throw new Error("sitemap"); return r.text(); })
+    .then(function (xml) {
+      var doc = new DOMParser().parseFromString(xml, "application/xml");
+      if (doc.getElementsByTagName("parsererror").length) return;
+      var locs = doc.getElementsByTagName("loc");
+      var want = norm(location.pathname);
+      var wantSlug = last(location.pathname);
+      var best = null;
+      for (var i = 0; i < locs.length; i++) {
+        var raw = (locs[i].textContent || "").trim();
+        var u;
+        try { u = new URL(raw); } catch (e) { continue; }
+        if (u.protocol !== "http:" && u.protocol !== "https:") continue;
+        if (u.host !== location.host && u.host !== "ofirfr246-lab.github.io") continue;
+        var rel = u.pathname.replace(/^\/marketscope(?=\/|$)/, "");
+        if (!rel || rel === "/") rel = "index.html";
+        else rel = rel.replace(/^\//, "");
+        if (!/^[A-Za-z0-9._~/-]+$/.test(rel)) continue;
+        var pageSlug = last(u.pathname);
+        if (!pageSlug) continue;
+        var score = Math.max(sim(want, norm(u.pathname)), wantSlug ? sim(wantSlug, pageSlug) : 0);
+        if (wantSlug.length >= 5 && pageSlug.indexOf(wantSlug) === 0) score = Math.max(score, 0.84);
+        if (pageSlug.length >= 5 && wantSlug.indexOf(pageSlug) === 0) score = Math.max(score, 0.84);
+        if (!best || score > best.score) best = { score: score, href: rel, label: rel };
+      }
+      /* Only a clearly close path. A weak best match stays hidden. */
+      if (!best || best.score < 0.72 || best.href === "404.html") return;
+      suggest.textContent = "Did you mean ";
+      var a = document.createElement("a");
+      a.href = best.href;
+      a.textContent = best.label;
+      suggest.appendChild(a);
+      suggest.appendChild(document.createTextNode("?"));
+      suggest.hidden = false;
+    })
+    .catch(function () { /* leave the suggestion hidden */ });
+})();
+</script>
 </body>
 </html>
