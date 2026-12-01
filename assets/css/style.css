@@ -2901,3 +2901,23 @@ a.amber{color:var(--text);text-decoration:underline;text-underline-offset:3px}
 .cta-band .sub{max-width:560px;margin:8px auto 18px}
 .cta-band-more{margin:10px 0 0}
 .cta-band-more .hero-link{margin:0;font-size:.9rem}
+
+/* Changelog: dated entries, permalinks, legend (2026-12-01 run) */
+.changelog-meta{margin:14px 0 0;font-size:.8rem;color:var(--muted)}
+.changelog-meta a{color:var(--amber)}
+.changelog-meta a:hover{text-decoration:underline}
+.changelog-legend{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin:0 0 36px;font-size:.74rem;color:var(--muted)}
+.changelog-legend .lg{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.entry{scroll-margin-top:96px}
+.entry .date{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.entry .date time,.entry .date>span:first-child{color:var(--text)}
+.entry-cat{color:var(--dim);letter-spacing:.06em}
+.entry-link{margin-left:4px;color:var(--dim);opacity:0;text-decoration:none;padding:0 4px;border-radius:4px;transition:opacity .15s,color .15s}
+.entry:hover .entry-link,.entry-link:focus-visible{opacity:1}
+.entry-link:hover,.entry-link:focus-visible{color:var(--amber)}
+.entry:target h3{color:var(--amber)}
+.entry:target::before{box-shadow:0 0 0 6px rgba(255,176,0,.3)}
+.entry ul a,.entry-note a{color:var(--amber)}
+.entry ul a:hover,.entry-note a:hover{text-decoration:underline}
+.entry-note{margin:10px 0 0;padding:8px 12px;border-left:2px solid var(--line2);color:var(--muted);font-size:.86rem}
+@media (hover:none){.entry-link{opacity:1}}

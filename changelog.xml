@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>MarketScope changelog</title>
+  <subtitle>Dated product updates. Each entry on the page says whether it is live, in early access or planned.</subtitle>
+  <link href="https://ofirfr246-lab.github.io/marketscope/changelog.html"/>
+  <link rel="self" type="application/atom+xml" href="https://ofirfr246-lab.github.io/marketscope/changelog.xml"/>
+  <id>https://ofirfr246-lab.github.io/marketscope/changelog.html</id>
+  <updated>2026-12-01T12:00:00+02:00</updated>
+  <author><name>MarketScope</name></author>
+  <entry>
+    <title>Clearer next steps on Methodology, Trust Center and About</title>
+    <link href="https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-12-01-clearer-next-steps"/>
+    <id>https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-12-01-clearer-next-steps</id>
+    <updated>2026-12-01T12:00:00+02:00</updated>
+    <category term="website"/>
+    <summary>Methodology and the Trust Center now end with one “Start free — 5 credits” button and one secondary link, instead of running straight into the footer. About points to the open product (5 free credits) instead of “Get early access”; Careers is still linked.</summary>
+  </entry>
+  <entry>
+    <title>Live Terminal first run, pricing answers and Solutions</title>
+    <link href="https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-30-live-terminal-first-run"/>
+    <id>https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-30-live-terminal-first-run</id>
+    <updated>2026-11-30T12:00:00+02:00</updated>
+    <category term="product"/>
+    <summary>Live Terminal: with no live reports yet, you see one Get started card that says what fills each panel, instead of a wall of empty panels. The panels come back after your first report. Pricing: answers to common purchase questions (cancelling, refunds, credits, yearly billing, tax, your data after cancelling), and the comparison table follows the monthly / yearly toggle. Solutions: workflows, plan tags and a short FAQ for dropshippers, Amazon sellers, DTC brands and agencies. The 404 page names the missing path and suggests a close page; on phones the header keeps Start free visible. The public phone-mount report matches the Nov 12, 2026 snapshot everywhere.</summary>
+  </entry>
+  <entry>
+    <title>Dashboard first run and Trust Center data table</title>
+    <link href="https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-29-dashboard-first-run"/>
+    <id>https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-29-dashboard-first-run</id>
+    <updated>2026-11-29T12:00:00+02:00</updated>
+    <category term="product"/>
+    <summary>Dashboard: a Get started checklist that follows your real progress, and clear loading, empty and error states for Recent reports. Trust Center: a table of who handles your data, with data export (JSON / CSV) and account deletion requests in Settings marked LIVE.</summary>
+  </entry>
+  <entry>
+    <title>Meta ad history (read-only beta)</title>
+    <link href="https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-28-meta-ad-history"/>
+    <id>https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-28-meta-ad-history</id>
+    <updated>2026-11-28T12:00:00+02:00</updated>
+    <category term="integrations"/>
+    <summary>Connect your own Meta ad account to see each ad’s dates, spend and results next to your research. Plus and Pro beta. MarketScope only reads your ads. It can’t create, edit or publish them.</summary>
+  </entry>
+  <entry>
+    <title>Data sources by plan, Credit Wallet and checkout</title>
+    <link href="https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-28-sources-by-plan"/>
+    <id>https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-28-sources-by-plan</id>
+    <updated>2026-11-28T12:00:00+02:00</updated>
+    <category term="billing"/>
+    <summary>Free and Starter include Google Shopping, Google Search and the Meta Ad Library (public ads); Plus adds TikTok and supplier marketplaces; Pro adds Shopify competitor stores. Amazon (via DataForSEO) is coming soon on Pro. Sources your plan doesn’t include show an Upgrade button in Integrations and the supplier finder. Credit Wallet with top-up packs: top-up credits stay in your wallet while your account is active, also when your plan renews. See Pricing for the current plans.</summary>
+  </entry>
+  <entry>
+    <title>New homepage, navigation and sign-up</title>
+    <link href="https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-28-new-homepage"/>
+    <id>https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-28-new-homepage</id>
+    <updated>2026-11-28T12:00:00+02:00</updated>
+    <category term="website"/>
+    <summary>Homepage leads with a real report (magnetic phone mount, US) and three job-based sections. Simpler navigation: Product, Solutions, Resources, Pricing and Josy. Shorter sign-up and log-in forms with a show / hide password button.</summary>
+  </entry>
+  <entry>
+    <title>Supplier Intelligence sources</title>
+    <link href="https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-27-supplier-intelligence-sources"/>
+    <id>https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-27-supplier-intelligence-sources</id>
+    <updated>2026-11-27T12:00:00+02:00</updated>
+    <category term="data"/>
+    <summary>Live supplier search: AliExpress, Alibaba, 1688, CJ Dropshipping, Temu and DHgate, with landed-cost and margin estimates where shipping is quoted. Live data sources in the same workspace: Shopify competitor stores, Meta Ad Library (public ads) and TikTok (videos and hashtag views). Research-report scores still use Google Shopping and Google Search only. Amazon (via DataForSEO) stays labelled soon until that collector is enabled. Ad publishing and connecting your own Shopify store are not live.</summary>
+  </entry>
+  <entry>
+    <title>Product research guides hub</title>
+    <link href="https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-27-guides-hub"/>
+    <id>https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-27-guides-hub</id>
+    <updated>2026-11-27T12:00:00+02:00</updated>
+    <category term="resources"/>
+    <summary>New guides hub grouped by research process, demand and trends, sourcing and economics, and tools. Eight new guides that link to official sources when they cite a fact.</summary>
+  </entry>
+  <entry>
+    <title>Google Shopping &amp; Search reports</title>
+    <link href="https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-12-google-reports"/>
+    <id>https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-12-google-reports</id>
+    <updated>2026-11-12T12:00:00+02:00</updated>
+    <category term="data"/>
+    <summary>Live reports now run on Google Shopping and Google Search. Public real-report example: magnetic phone mount, US, Nov 12, 2026. Amazon, Meta Ad Library, TikTok, AliExpress and Shopify keep their plan mapping and are labelled Coming soon.</summary>
+  </entry>
+  <entry>
+    <title>Plan sources and features</title>
+    <link href="https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-12-plan-sources"/>
+    <id>https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-12-plan-sources</id>
+    <updated>2026-11-12T12:00:00+02:00</updated>
+    <category term="billing"/>
+    <summary>Amazon listings and pricing on Free and Starter, with BSR and review velocity on Starter. Plus adds Meta Ad Library and TikTok ads and Creative Center trends. Pro adds AliExpress landed cost and margin tools, plus competitor Shopify stores (store count, price bands, top stores and newest launches), 3 team seats and API access (early access).</summary>
+  </entry>
+  <entry>
+    <title>Public website &amp; waitlist</title>
+    <link href="https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-12-public-website"/>
+    <id>https://ofirfr246-lab.github.io/marketscope/changelog.html#2026-11-12-public-website</id>
+    <updated>2026-11-12T12:00:00+02:00</updated>
+    <category term="website"/>
+    <summary>New website with sample report and app preview. Pricing announced: Free, Starter, Plus and Pro. Credit Wallet with top-up packs.</summary>
+  </entry>
+</feed>
