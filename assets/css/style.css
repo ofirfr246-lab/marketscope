@@ -2891,3 +2891,13 @@ a.amber{color:var(--text);text-decoration:underline;text-underline-offset:3px}
   .gs-list{grid-template-columns:1fr}
   .gs-item .btn{min-height:36px}
 }
+
+/* CTA hierarchy (2026-12-01): one filled amber button per view.
+   Pricing top-ups are add-ons, so their buttons are secondary; the
+   recommended plan and the closing band stay the only filled CTAs. */
+#topups .btn{background:transparent;border-color:var(--line2);color:var(--text);box-shadow:none}
+#topups .btn:hover{border-color:var(--amber);color:var(--amber);background:rgba(255,176,0,.05)}
+#topups .btn::after{display:none}
+.cta-band .sub{max-width:560px;margin:8px auto 18px}
+.cta-band-more{margin:10px 0 0}
+.cta-band-more .hero-link{margin:0;font-size:.9rem}
