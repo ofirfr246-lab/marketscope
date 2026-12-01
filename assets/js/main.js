@@ -321,29 +321,134 @@
 
   /* ---------- nav ---------- */
   var burger = $(".burger"), menu = $("#mobile-menu");
-  if (burger && menu) burger.addEventListener("click", function () {
-    var open = burger.getAttribute("aria-expanded") === "true";
-    burger.setAttribute("aria-expanded", String(!open)); menu.hidden = open;
-    burger.setAttribute("aria-label", open ? "Open menu" : "Close menu");
-    if (!open) {
+
+  /* Mobile menu: collapse each section (Product, Solutions, Resources, Josy) into an
+     accordion row, like most SaaS mobile menus. Every link stays in the DOM; without JS
+     the menu is the same flat list as before. Pricing / Log in and Start free stay visible. */
+  function mobPanels() { return menu ? $$(".mob-acc", menu) : []; }
+  function setMobGroup(grp, open) {
+    var btn = grp.querySelector(".mob-acc-btn"), panel = grp.querySelector(".mob-panel");
+    if (!btn || !panel) return;
+    btn.setAttribute("aria-expanded", String(open));
+    panel.hidden = !open;
+    grp.classList.toggle("is-open", open);
+  }
+  (function enhanceMobileMenu() {
+    if (!menu || menu.getAttribute("data-mob-acc")) return;
+    $$(".mob-group", menu).forEach(function (grp, i) {
+      if (grp.hasAttribute("data-account-mob")) { grp.classList.add("mob-flat"); return; }
+      var lab = grp.querySelector(":scope > .mob-label");
+      if (!lab || !grp.querySelector("a")) return;
+      var pid = (lab.id || ("nav-sec-mob-" + i)) + "-panel";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mob-acc-btn";
+      if (lab.id) { btn.id = lab.id; lab.removeAttribute("id"); }
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", pid);
+      btn.innerHTML = '<span class="mob-acc-t"></span><span class="mob-acc-n mono"></span>' +
+        '<svg width="12" height="12" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 4l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+      btn.querySelector(".mob-acc-t").textContent = lab.textContent.trim();
+      btn.querySelector(".mob-acc-n").textContent = String(grp.querySelectorAll("a").length);
+      var panel = document.createElement("div");
+      panel.className = "mob-panel";
+      panel.id = pid;
+      panel.hidden = true;
+      Array.prototype.slice.call(grp.childNodes).forEach(function (n) { if (n !== lab) panel.appendChild(n); });
+      lab.hidden = true; /* keep the original label node, just not shown twice */
+      grp.appendChild(btn);
+      grp.appendChild(panel);
+      grp.classList.add("mob-acc");
+      btn.addEventListener("click", function () {
+        var open = btn.getAttribute("aria-expanded") !== "true";
+        /* one section open at a time keeps the list short (NN/g: accordions work when short) */
+        mobPanels().forEach(function (g) { if (g !== grp) setMobGroup(g, false); });
+        setMobGroup(grp, open);
+      });
+    });
+    menu.setAttribute("data-mob-acc", "1");
+    menu.classList.add("is-acc");
+  })();
+
+  function setMenu(open, opts) {
+    if (!burger || !menu) return;
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+    menu.hidden = !open;
+    document.documentElement.classList.toggle("ms-menu-open", open);
+    if (open) {
       var current = menu.querySelector("a.active, a[aria-current]");
-      if (current && current.scrollIntoView) {
+      /* on the homepage show the short overview (all sections closed); elsewhere open the section you are in */
+      var onHome = current && /^(\.\/|index\.html|\/)?$/.test(current.getAttribute("href") || "");
+      var cg = current && !onHome ? current.closest(".mob-acc") : null;
+      mobPanels().forEach(function (g) { setMobGroup(g, g === cg); g.classList.toggle("has-current-hint", g === cg); });
+      if (current && cg) {
+        /* scroll only the menu panel (scrollIntoView would also shift the sticky page header) */
         requestAnimationFrame(function () {
-          current.scrollIntoView({ block: "center", inline: "nearest", behavior: reduce ? "auto" : "smooth" });
+          var mr = menu.getBoundingClientRect(), cr = current.getBoundingClientRect();
+          var top = menu.scrollTop + (cr.top - mr.top) - (menu.clientHeight - cr.height) / 2;
+          if (menu.scrollTo) menu.scrollTo({ top: Math.max(0, top), behavior: reduce ? "auto" : "smooth" });
+          else menu.scrollTop = Math.max(0, top);
         });
       }
+    } else if (opts && opts.focus) {
+      burger.focus();
     }
+  }
+  if (burger && menu) {
+    burger.addEventListener("click", function () {
+      setMenu(burger.getAttribute("aria-expanded") !== "true");
+    });
+    /* tapping a link (e.g. solutions.html#amazon while already on Solutions) closes the menu */
+    menu.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[href]");
+      if (a) setMenu(false);
+    });
+    /* rotating / resizing to desktop width should not leave the page scroll-locked */
+    if (window.matchMedia) {
+      var mqDesk = matchMedia("(min-width:1061px)");
+      var onDesk = function () { if (mqDesk.matches && !menu.hidden) setMenu(false); };
+      if (mqDesk.addEventListener) mqDesk.addEventListener("change", onDesk); else if (mqDesk.addListener) mqDesk.addListener(onDesk);
+    }
+  }
+  function closeMegas() {
+    $$(".nav-group.open").forEach(function (x) {
+      x.classList.remove("open");
+      var t = x.querySelector(".nav-trigger");
+      if (t) t.setAttribute("aria-expanded", "false");
+    });
+  }
+  $$(".nav-group").forEach(function (g) {
+    var undismiss = function () { g.classList.remove("is-dismissed"); };
+    g.addEventListener("mouseleave", undismiss);
+    g.addEventListener("focusout", function (e) { if (!g.contains(e.relatedTarget)) undismiss(); });
   });
   $$(".nav-trigger").forEach(function (t) {
     t.addEventListener("click", function (e) {
       e.stopPropagation();
+      t.parentNode.classList.remove("is-dismissed");
       var g = t.parentNode, was = g.classList.contains("open");
-      $$(".nav-group.open").forEach(function (x) { x.classList.remove("open"); x.firstChild.setAttribute("aria-expanded", "false"); });
+      closeMegas();
       if (!was) { g.classList.add("open"); t.setAttribute("aria-expanded", "true"); }
     });
   });
-  document.addEventListener("click", function () { $$(".nav-group.open").forEach(function (x) { x.classList.remove("open"); }); });
-  document.addEventListener("keydown", function (e) { if (e.key === "Escape") $$(".nav-group.open").forEach(function (x) { x.classList.remove("open"); }); });
+  document.addEventListener("click", closeMegas);
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape") return;
+    /* W3C APG disclosure nav: Esc closes the open dropdown and returns focus to its button */
+    var openGroup = $(".nav-group.open") || (document.activeElement && document.activeElement.closest && document.activeElement.closest(".nav-group"));
+    var focusInside = openGroup && openGroup.contains(document.activeElement);
+    closeMegas();
+    /* :hover / :focus-within would keep the panel visible, so mark it dismissed until
+       the pointer or focus leaves (WCAG 1.4.13: hover/focus content must be dismissible) */
+    var hovered = $$(".nav-group").filter(function (g) { return g.matches(":hover"); })[0];
+    [openGroup, hovered].forEach(function (g) { if (g) g.classList.add("is-dismissed"); });
+    if (focusInside) {
+      var t = openGroup.querySelector(".nav-trigger");
+      if (t) t.focus();
+    }
+    if (menu && !menu.hidden) setMenu(false, { focus: true });
+  });
 
   /* ---------- current page in nav ---------- */
   var navRoot = $("header.nav") || $(".nav");
