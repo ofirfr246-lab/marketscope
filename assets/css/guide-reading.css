@@ -1,0 +1,38 @@
+/* Guide pages only (linked from the how-to / guide articles, not from legal pages).
+   1) Reading measure and rhythm  2) "On this page" shows where you are  3) Copy-link anchors on headings */
+
+/* 1. Measure: keep body lines near 65-70 characters (WCAG 1.4.8 asks for <= 80) */
+.prose > p,.prose > ul,.prose > ol{max-width:64ch}
+.prose > p,.prose li{line-height:1.75}
+.prose > p{margin:0 0 1.15em}
+.prose h2{margin-top:56px;line-height:1.25;letter-spacing:-.01em}
+.prose h2:first-child{margin-top:0}
+.prose li{margin:8px 0}
+.prose a{text-underline-offset:3px;text-decoration-thickness:1px}
+@media (min-width:1000px){.prose > p,.prose li{font-size:1.0625rem}}
+
+/* 2. Table of contents: current section */
+.toc a.is-current{color:var(--text);border-left-color:var(--amber);font-weight:500}
+.toc a{transition:color .15s ease,border-color .15s ease}
+/* the sticky list is taller than the screen: let it scroll on its own so every entry stays reachable */
+@media (min-width:861px){
+  .legal-layout{grid-template-columns:248px 1fr}
+  .toc{max-height:calc(100vh - 110px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line2) transparent}
+}
+/* the guide you are reading: same indent as its neighbours instead of jutting out */
+.toc > span.muted{display:block;padding:5px 0 5px 12px;border-left:2px solid var(--amber);color:var(--text)}
+@media (prefers-reduced-motion:reduce){.toc a{transition:none}}
+
+/* 3. Heading anchors */
+.prose h2[id]{position:relative}
+.h-anchor{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;margin-left:8px;vertical-align:middle;
+  border-radius:6px;color:var(--dim);text-decoration:none;opacity:0;transition:opacity .15s ease,color .15s ease,background .15s ease}
+.h-anchor svg{width:16px;height:16px}
+.prose h2:hover .h-anchor,.h-anchor:focus-visible{opacity:1}
+.h-anchor:hover,.h-anchor:focus-visible{color:var(--amber);background:var(--panel2)}
+.h-anchor:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+@media (hover:none){.h-anchor{opacity:.55}}
+.copy-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--panel2);color:var(--text);
+  border:1px solid var(--line2);border-radius:8px;padding:8px 14px;font-size:.85rem;z-index:60;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.copy-toast[hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.h-anchor{transition:none}}
