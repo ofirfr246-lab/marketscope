@@ -900,3 +900,50 @@
     }
   }
 })();
+
+/* Keyboard access for horizontal scrollers (WCAG 2.1.1). A wide table, the mobile
+   data-sources row or a code block that overflows becomes a tab stop with a name, so
+   keyboard users can focus it and scroll with the arrow keys. Non-overflowing ones stay out of the tab order. */
+(function () {
+  var SEL = ".table-wrap, .sources-grid, pre.code";
+  var els = Array.prototype.slice.call(document.querySelectorAll(SEL));
+  if (!els.length) return;
+  function nameFor(el) {
+    var cap = el.querySelector("caption");
+    if (cap && cap.textContent.trim()) return cap.textContent.trim();
+    var sec = el.closest("section, article, main");
+    var h = sec && sec.querySelector("h2, h1");
+    var t = h ? h.textContent.replace(/\s+/g, " ").trim().replace(/[.:]+$/, "") : "";
+    if (t && t === t.toUpperCase()) t = t.charAt(0) + t.slice(1).toLowerCase();
+    if (el.tagName === "PRE") return "Code example";
+    return t ? t + " (scrolls sideways)" : "Scrollable content";
+  }
+  function sync() {
+    els.forEach(function (el) {
+      var overflow = el.scrollWidth > el.clientWidth + 1;
+      var ours = el.hasAttribute("data-kbd-scroll");
+      if (overflow && !ours && !el.hasAttribute("tabindex")) {
+        el.setAttribute("data-kbd-scroll", "");
+        el.setAttribute("tabindex", "0");
+        if (el.tagName === "DIV" || el.tagName === "PRE") el.setAttribute("role", "region");
+        if (!el.hasAttribute("aria-label") && !el.hasAttribute("aria-labelledby")) {
+          el.setAttribute("aria-label", nameFor(el));
+          el.setAttribute("data-kbd-scroll-label", "");
+        }
+      } else if (!overflow && ours) {
+        el.removeAttribute("data-kbd-scroll");
+        el.removeAttribute("tabindex");
+        if (el.getAttribute("role") === "region") el.removeAttribute("role");
+        if (el.hasAttribute("data-kbd-scroll-label")) {
+          el.removeAttribute("aria-label");
+          el.removeAttribute("data-kbd-scroll-label");
+        }
+      }
+    });
+  }
+  var t;
+  function later() { clearTimeout(t); t = setTimeout(sync, 150); }
+  sync();
+  window.addEventListener("load", sync);
+  window.addEventListener("resize", later);
+})();
